@@ -244,6 +244,82 @@ th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var
 .lglogos{gap:22px}
 @media (prefers-reduced-motion:reduce){.btn,.tab{transition:none}.btn:active{transform:none}}
 @media (max-width:700px){.top{position:relative;top:auto}.brand h1{font-size:19px}.kpi b{font-size:28px}.card{padding:16px}}
+/* ═══ Evaluación rápida, cuadro general y alta: ventanas que suben desde abajo en el celular ═══ */
+.evback{align-items:center}
+.modal.sheet{max-width:560px;padding:14px 20px 20px}
+.modal.sheet.ancho{max-width:1040px}
+.grab{display:none}
+.evbody{display:flex;flex-direction:column;gap:8px;max-height:min(64vh,640px);overflow:auto;margin:0 -4px;padding:2px 4px}
+@media (max-width:700px){
+  .evback{align-items:flex-end;padding:0}
+  .modal.sheet,.modal.sheet.ancho{width:100%;max-width:100%;margin:0;border-radius:24px 24px 0 0;max-height:94vh;overflow:auto;padding:8px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:evsube .22s ease-out}
+  .grab{display:block;width:40px;height:5px;border-radius:3px;background:rgba(127,127,140,.4);margin:2px auto 6px}
+  .evbody{max-height:none;overflow:visible}
+}
+@keyframes evsube{from{transform:translateY(36px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal.sheet{animation:none}}
+.evcrumbs{display:flex;gap:6px;flex-wrap:wrap}
+.evcrumb{border:0;background:var(--fill);border-radius:99px;padding:6px 12px;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.evcrumb.on{background:var(--pri);color:var(--on-pri)}
+.evsec{font-size:13px;font-weight:600;color:var(--muted);margin:8px 2px 0}
+.evitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--fill);border-radius:14px;padding:12px 14px;min-height:58px;color:var(--ink)}
+.evitem:active,.evcard:active,.cqcard:active{transform:scale(.99)}
+.evitem.estatic{cursor:default}
+.evitem[hidden]{display:none}
+.evtx{display:flex;flex-direction:column;min-width:0;flex:1}
+.evtx b{font-weight:600}
+.evside{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.evbar{display:block;width:64px;height:6px;border-radius:99px;background:rgba(127,127,140,.2);overflow:hidden}
+.evbar i{display:block;height:100%;border-radius:99px}
+.evok{font-weight:700;color:var(--good);white-space:nowrap}
+.evpen{font-size:12px;color:var(--muted);background:var(--surface);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.evgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.evcard{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;border:0;background:var(--fill);border-radius:18px;padding:16px;min-height:96px;color:var(--ink)}
+.evcard b{font-size:17px}
+.evcard .evbar{width:100%}
+.evico{font-size:30px;line-height:1}
+.btn.evbig{width:100%;padding:14px 18px;font-size:16px}
+.btn[disabled]{opacity:.4;cursor:default;filter:none;transform:none}
+.evwho{display:flex;gap:12px;align-items:center}
+.evwho h3{margin:0}
+.evwho .cqnota{margin-left:auto}
+.evseg{display:flex;background:rgba(118,118,128,.12);border-radius:11px;padding:3px;gap:2px}
+.evseg button{flex:1;border:0;background:none;border-radius:9px;padding:9px;font-weight:500;color:var(--ink)}
+.evseg button[aria-selected=true]{background:var(--surface);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.evgen{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 0 6px}
+.evst.big .st{font-size:50px;padding:4px}
+.evlab{font-weight:600;font-size:17px}
+.evtops{display:flex;flex-direction:column;gap:8px}
+.evtop{display:flex;align-items:center;gap:6px 10px;background:var(--fill);border-radius:14px;padding:10px 12px;flex-wrap:wrap}
+.evtop .evst .st{font-size:31px;padding:1px}
+.evres{text-align:center;font-size:15px;padding:6px 0}
+.evacts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.evacts .row{justify-content:center}
+.btn.evdel{color:var(--bad)}
+.evfin{text-align:center;padding:8px 0}
+.evfin h3{font-size:22px;margin-top:6px}
+.evhero{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.evhero>div:first-child{flex:1 1 300px}
+.evhero .row{flex:0 1 auto}
+.evhero .btn.evbig{width:auto}
+.evfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;padding:14px 22px;font-size:16px;box-shadow:0 10px 28px rgba(27,58,107,.35)}
+.evfab[hidden]{display:none}
+@media (min-width:900px){.evfab{bottom:24px;right:24px}}
+.cqchips{margin:4px 0}
+.cqeq{margin-bottom:12px}
+.cqhead{display:flex;align-items:baseline;gap:10px;margin:8px 2px}
+.cqprom{margin-left:auto;font-size:14px}
+.cqgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.cqcard{display:flex;flex-direction:column;gap:10px;text-align:left;border:0;background:var(--fill);border-radius:16px;padding:12px 14px;color:var(--ink);min-width:0}
+.cqtop{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
+.cqnota{display:flex;gap:4px;align-items:center;flex:none}
+.cqnota .nota{min-width:38px;height:32px;font-size:17px}
+.tira{display:flex;gap:3px;flex-wrap:wrap}
+.tira i{width:12px;height:12px;border-radius:3px;display:block}
+.tira .sep{width:6px}
+.altalista{margin-top:10px}
+.altalista summary{cursor:pointer;font-weight:600}
+.altalista textarea{width:100%;margin:8px 0;font:inherit;min-height:110px}
 </style>
 
 <div class="top">
@@ -1058,7 +1134,7 @@ function vAlumnos(c) {
     vac = '<div class="card"><h3>Vaciar el listado de alumnos</h3>' + (S.confVaciar ? '<p style="color:var(--bad)"><b>Se borrarán los ' + c.alumnos.length + " alumnos de " + S.anio + " · " + S.cuatri + ", con sus evaluaciones, asistencias y conceptos.</b> Los TPs, ponderaciones y fechas de clase no se tocan. No se puede deshacer.</p>" +
       '<div class="row"><button class="btn danger" data-vaciarok="1">Sí, borrar todo</button><button class="btn ghost" data-vaciarno="1">Cancelar</button></div>' :
       '<p class="hint">Útil para empezar un cuatrimestre nuevo o rehacer la carga desde cero.</p><button class="btn ghost" data-vaciar="1"' + (c.alumnos.length ? "" : " disabled") + ">Vaciar listado</button>") + "</div>"; }
-  return demoBanner() + imp + '<div class="card"><h2>Cargar alumno a mano en ' + S.anio + " · " + S.cuatri + '</h2><form id="fAlu" class="form" style="margin-top:10px">' +
+  return demoBanner() + altaBoton(c) + imp + '<div class="card"><h2>Cargar alumno a mano en ' + S.anio + " · " + S.cuatri + '</h2><form id="fAlu" class="form" style="margin-top:10px">' +
     '<label>Nombre y apellido<input type="text" id="nNom" required></label><label>DNI<input type="text" id="nDni" inputmode="numeric"></label>' +
     '<label>Email<input type="email" id="nMail"></label><label>Equipo<input type="text" id="nEq" list="dlEq0" placeholder="Elegí o escribí uno nuevo" autocomplete="off"></label><label>Tutor<input type="text" id="nTut" list="dlTu" autocomplete="off"></label>' +
     '<button class="btn" type="submit">Agregar</button></form><datalist id="dlEq0">' + opt + '</datalist></div>' + filtros(c) + reas +
@@ -1098,7 +1174,7 @@ function vEval(c) {
     var st = [1, 2, 3, 4, 5].map(function (n) { return '<button class="st' + (n <= mine ? " on" : "") + '" data-st="' + a.id + "|" + n + '" aria-label="' + n + ' estrellas: ' + ETIQ[n] + '">★</button>'; }).join("");
     return '<div class="evrow"><div class="who" data-topal="' + a.id + '" role="button" tabindex="0" title="Evaluar por tópicos">' + fotoAv(a) + '<div><b>' + esc(a.nombre) + '</b><div class="hint">' + esc(a.equipo) + ' · 📋 por tópicos</div></div></div><div><span class="stars">' + st + '</span><div class="hint">' + (tsv ? "Por tópicos: " + fx(tsv) + "★" : mine ? ETIQ[mine] : "Sin evaluar") + "</div></div>" +
       '<div class="res">' + (r ? "Promedio docentes: <b>" + fx(r.est) + "★</b> → " + fx(r.pts, 1) + " pts → nota " + notaTag(r.nota) + " <span class='hint'>(" + r.n + " doc.)</span>" : "Nadie evaluó todavía") + (r && veP() ? "<div class='hint'>" + pesosEfectivos(c, Object.keys(evalsDe(c, a.id, tp.id))).filter(function (x) { return x.ev; }).map(function (x) { return esc(x.d.nombre.split(" ")[0]) + " " + pctTxt(x.ef) + "%"; }).join(" · ") + "</div>" : "") + "</div></div>"; }).join("");
-  return demoBanner() + '<div class="card"><h2>Evaluar trabajos prácticos</h2><div class="form" style="margin-top:10px"><label>Trabajo práctico<select id="eTp">' + ot + '</select></label><div class="usr"><span class="hint">Evaluás como</span><b>' + esc(doc.nombre) + '</b><span class="hint">' + esc(doc.cargo) + (veP() ? " · peso " + pctTxt(pesoDocente(c, doc)) + "%" : "") + "</span></div></div>" +
+  return demoBanner() + evrTarjeta(c) + '<div class="card"><h2>Evaluar trabajos prácticos</h2><div class="form" style="margin-top:10px"><label>Trabajo práctico<select id="eTp">' + ot + '</select></label><div class="usr"><span class="hint">Evaluás como</span><b>' + esc(doc.nombre) + '</b><span class="hint">' + esc(doc.cargo) + (veP() ? " · peso " + pctTxt(pesoDocente(c, doc)) + "%" : "") + "</span></div></div>" +
     '<p class="hint">Cada estrella vale 20 puntos (4 estrellas = 4/5 × 100 = 80 pts). El sistema pondera a los docentes por cargo y convierte los puntos a nota con la escala. Tocá la misma estrella para quitar tu evaluación. Podés cargar una nota general con estrellas, o tocar el nombre del alumno para evaluar por tópicos (oralidad, contenido, etc.), que da más precisión. Elegís libremente y podés cambiar cuando quieras: cuenta la última que cargues.</p>' + estrellasLeyenda() + '</div>' + filtros(c) +
     '<div class="card"><div class="row"><button class="btn ghost" data-modal="avance">📊 Avance por docente</button>' + '<button class="btn ghost" data-modal="todos">📋 Ver todos los TPs</button>' + (veP() ? '<button class="btn ghost" data-modal="reparto">⚖️ Ponderación de este TP</button>' : "") + "</div></div>" + '<div class="card scr10">' + (fl ? '<div class="evrow evhead"><span>Alumno</span><span>Evaluación</span><span>Resultado</span></div>' + fl : '<p class="hint">Sin alumnos.</p>') + "</div>";
 }
@@ -1724,6 +1800,179 @@ document.addEventListener("focusout", function (e) { var t = e.target; if (t.dat
 document.addEventListener("click", function () { S.lastAct = Date.now(); }, true);
 document.addEventListener("keydown", function () { S.lastAct = Date.now(); }, true);
 setInterval(function () { if (S.user && !S.keep && Date.now() - (S.lastAct || Date.now()) > 24 * 3600000) { logc("Sesión cerrada por inactividad"); S.user = null; S.modal = null; render(); toast("Sesión cerrada por inactividad"); } }, 30000);
+
+// ═══════════════ Evaluación rápida en cascada (pensada para el celular) ═══════════════
+var EV = { paso: "tp", tp: null, eq: null, al: null, modoTp: {}, borr: null, guardados: [] };
+function evDoc() { return S.user || S.docSel; }
+function evMia(c, aId, tpId) { var d = evDoc(), g = (((c.evals || {})[aId] || {})[tpId] || {})[d];
+  if (usaTop(c, aId, tpId, d)) return { modo: "t", est: topStars(c, aId, tpId, d) }; return g ? { modo: "g", est: g } : null; }
+function evPla(c, aId, tpId) { var v = ((c.notas || {})[aId] || {})[tpId]; return v === undefined ? null : v; }
+function evEqNom(a) { return a.equipo || "Sin equipo"; }
+function evEquipos(c) { var l = []; c.alumnos.forEach(function (a) { var e = evEqNom(a); if (l.indexOf(e) < 0) l.push(e); }); return l.sort(function (a, b) { return a === "Sin equipo" ? 1 : b === "Sin equipo" ? -1 : a.localeCompare(b, "es"); }); }
+function evApe(a) { return String(a.apellido || String(a.nombre || "").split(" ").slice(-1)[0] || "").toLowerCase(); }
+function evAlumnos(c, eq) { return c.alumnos.filter(function (a) { return !eq || eq === "__todos" || evEqNom(a) === eq; }).sort(function (x, y) { return evApe(x).localeCompare(evApe(y), "es"); }); }
+function evAvance(c, tpId, lista) { lista = lista || c.alumnos; return { m: lista.filter(function (a) { return evMia(c, a.id, tpId); }).length, n: lista.length }; }
+function evBarra(m, n) { var p = n ? Math.round(m / n * 100) : 0; return '<span class="evbar"><i style="width:' + p + '%;background:' + (p >= 100 ? "var(--good)" : "var(--pri)") + '"></i></span>'; }
+function evTp(c) { return c.tps.filter(function (t) { return t.id === EV.tp; })[0]; }
+function evAl(c) { return c.alumnos.filter(function (a) { return a.id === EV.al; })[0]; }
+function evAbrir(op) { op = op || {}; var c = C(); EV.paso = op.paso || "tp"; EV.tp = op.tp || EV.tp; EV.eq = op.eq || null; EV.al = op.al || null; EV.borr = null; EV.guardados = [];
+  if (EV.paso === "eval") evPrepararBorrador(c); S.modal = "evr"; render(); }
+function evPrepararBorrador(c) { var d = evDoc(), g = (((c.evals || {})[EV.al] || {})[EV.tp] || {})[d], t = topRat(c, EV.al, EV.tp, d);
+  var modo = EV.modoTp[EV.tp] || (usaTop(c, EV.al, EV.tp, d) ? "t" : g ? "g" : "g");
+  if (usaTop(c, EV.al, EV.tp, d)) modo = "t"; else if (g) modo = "g";
+  EV.borr = { modo: modo, g: g || 0, t: t ? JSON.parse(JSON.stringify(t)) : {} }; }
+function evEstBorr(c) { var b = EV.borr; if (!b) return null; if (b.modo === "g") return b.g || null;
+  var ev = TD(c).filter(function (t) { return b.t[t.id]; }); if (!ev.length) return null; var sw = ev.reduce(function (s, t) { return s + (Number(t.peso) || 0); }, 0);
+  return sw ? ev.reduce(function (s, t) { return s + b.t[t.id] * (Number(t.peso) || 0); }, 0) / sw : null; }
+function evEstrellas(attr, val, grande) { return '<span class="stars evst' + (grande ? " big" : "") + '">' + [1, 2, 3, 4, 5].map(function (n) {
+  return '<button type="button" class="st' + (n <= val ? " on" : "") + '" ' + attr + '="' + n + '" aria-label="' + n + " estrellas: " + ETIQ[n] + '">★</button>'; }).join("") + "</span>"; }
+function evCabecera(c) { var tp = evTp(c), al = evAl(c), h = '<div class="evcrumbs">';
+  h += '<button type="button" class="evcrumb' + (EV.paso === "tp" ? " on" : "") + '" data-evgo="tp">' + (tp ? esc(tp.nombre) : "Trabajo práctico") + "</button>";
+  if (tp) h += '<button type="button" class="evcrumb' + (EV.paso === "eq" ? " on" : "") + '" data-evgo="eq">' + (EV.eq ? esc(EV.eq === "__todos" ? "Todos" : EV.eq) : "Equipo") + "</button>";
+  if (tp && EV.eq) h += '<button type="button" class="evcrumb' + (EV.paso === "al" ? " on" : "") + '" data-evgo="al">' + (al ? esc(String(al.nombre).split(" ")[0] + " " + (al.apellido || "")) : "Alumno") + "</button>";
+  return h + "</div>"; }
+function evPasoTp(c) {
+  var hoy = new Date().toISOString().slice(0, 10), lim1 = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10), lim2 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  function fila(t) { var av = evAvance(c, t.id), pla = c.alumnos.filter(function (a) { return evPla(c, a.id, t.id) !== null; }).length;
+    return '<button type="button" class="evitem" data-evtp="' + t.id + '" data-n="' + esc(norm(t.nombre)) + '"><span class="evtx"><b>' + esc(t.nombre) + '</b><span class="hint">' + (t.parte === 2 ? "2da" : "1ra") + " parte · " + pctTxt(t.peso) + "%" + fechasTp(t) + (pla ? " · 📗 " + pla + " con nota de la planilla" : "") + "</span></span>" +
+      '<span class="evside"><span class="hint">' + av.m + "/" + av.n + "</span>" + evBarra(av.m, av.n) + "</span></button>"; }
+  var ahora = c.tps.filter(function (t) { var f = t.expo || t.entrega; return f && f >= lim1 && f <= lim2 && evAvance(c, t.id).m < c.alumnos.length; });
+  var h = '<input type="search" id="evQ" placeholder="Buscar trabajo práctico…" autocomplete="off" aria-label="Buscar trabajo práctico">';
+  if (ahora.length) h += '<div class="evsec">Para evaluar ahora</div>' + ahora.map(fila).join("");
+  [1, 2].forEach(function (q) { var l = c.tps.filter(function (t) { return (t.parte === 2 ? 2 : 1) === q; }); if (l.length) h += '<div class="evsec">' + (q === 1 ? "1ra parte" : "2da parte") + "</div>" + l.map(fila).join(""); });
+  if (!c.tps.length) h += '<p class="hint">Todavía no hay trabajos prácticos. Un administrador los agrega en Configuración.</p>';
+  return h; }
+function evPasoEq(c) { var h = '<div class="evgrid">';
+  evEquipos(c).forEach(function (e) { var l = evAlumnos(c, e), av = evAvance(c, EV.tp, l);
+    h += '<button type="button" class="evcard" data-eveq="' + esc(e) + '"><b>' + esc(e) + '</b><span class="hint">' + av.m + " de " + av.n + " evaluados</span>" + evBarra(av.m, av.n) + "</button>"; });
+  var avt = evAvance(c, EV.tp); h += '<button type="button" class="evcard" data-eveq="__todos"><b>Todos los alumnos</b><span class="hint">' + avt.m + " de " + avt.n + " evaluados</span>" + evBarra(avt.m, avt.n) + "</button>";
+  return h + "</div>"; }
+function evPasoAl(c) { var l = evAlumnos(c, EV.eq), pend = l.filter(function (a) { return !evMia(c, a.id, EV.tp); });
+  var h = pend.length ? '<button type="button" class="btn evbig" data-eval="' + pend[0].id + '">Empezar por ' + esc(String(pend[0].nombre).split(" ")[0]) + " · " + pend.length + " pendiente" + (pend.length > 1 ? "s" : "") + "</button>" : '<p class="hint">✅ Ya evaluaste a todos. Podés tocar a cualquiera para cambiar su evaluación.</p>';
+  h += l.map(function (a) { var m = evMia(c, a.id, EV.tp), p = evPla(c, a.id, EV.tp);
+    return '<button type="button" class="evitem" data-eval="' + a.id + '">' + fotoAv(a) + '<span class="evtx"><b>' + esc(a.nombre) + '</b><span class="hint">' + esc(evEqNom(a)) + (p !== null ? " · 📗 planilla: " + (p === "R" ? "Recupera" : p === "A" ? "Ausente" : fx(p, 1)) : "") + "</span></span>" +
+      '<span class="evside">' + (m ? '<span class="evok">★ ' + fx(m.est, m.modo === "t" ? 1 : 0) + "</span>" : '<span class="evpen">Pendiente</span>') + "</span></button>"; }).join("");
+  return h; }
+function evPasoModo(c) { var n = TD(c).length;
+  return '<p class="hint">¿Cómo querés evaluar este TP? Lo podés cambiar en cualquier momento.</p><div class="evgrid">' +
+    '<button type="button" class="evcard evmodo" data-evmodoini="g"><span class="evico">⭐</span><b>Nota general</b><span class="hint">Una sola calificación de 1 a 5 estrellas. Es lo más rápido.</span></button>' +
+    '<button type="button" class="evcard evmodo" data-evmodoini="t"><span class="evico">🧩</span><b>Por tópicos</b><span class="hint">' + n + " tópicos con su peso (" + esc(TD(c).slice(0, 3).map(function (t) { return t.nombre; }).join(", ")) + "…). Más preciso.</span></button></div>"; }
+function evPasoEval(c) { var a = evAl(c), tp = evTp(c), b = EV.borr; if (!a || !tp || !b) return "";
+  var est = evEstBorr(c), pts = est ? est / 5 * 100 : null, pla = evPla(c, a.id, tp.id), l = evAlumnos(c, EV.eq), i = l.indexOf(a);
+  var h = '<div class="evwho">' + fotoAv(a, true) + '<div><h3>' + esc(a.nombre) + '</h3><span class="hint">' + esc(evEqNom(a)) + " · " + (i + 1) + " de " + l.length + "</span></div></div>";
+  if (pla !== null) h += '<p class="hint">📗 Este alumno ya tiene nota de la planilla en este TP (' + (pla === "R" ? "Recupera" : pla === "A" ? "Ausente" : fx(pla, 1)) + "): mientras esté, cuenta esa.</p>";
+  h += '<div class="evseg" role="tablist"><button type="button" role="tab" aria-selected="' + (b.modo === "g") + '" data-evmodo="g">⭐ General</button><button type="button" role="tab" aria-selected="' + (b.modo === "t") + '" data-evmodo="t">🧩 Por tópicos</button></div>';
+  if (b.modo === "g") h += '<div class="evgen">' + evEstrellas("data-evg", b.g || 0, true) + '<div class="evlab">' + (b.g ? ETIQ[b.g] : "Tocá las estrellas") + "</div></div>";
+  else h += '<div class="evtops">' + TD(c).map(function (t) { var v = b.t[t.id] || 0;
+    return '<div class="evtop"><span class="evtx"><b>' + esc(t.nombre) + '</b><span class="hint">' + pctTxt(t.peso) + "% · " + (v ? ETIQ[v] : "sin evaluar") + "</span></span>" + evEstrellas('data-evt="' + t.id + '" data-evtn', v, false) + "</div>"; }).join("") + "</div>";
+  h += '<div class="evres">' + (est ? "Resultado: <b>" + fx(est, 1) + " ★</b> · " + Math.round(pts) + " puntos · nota <b>" + notaDePuntos(pts) + "</b>" : "Todavía sin evaluar") + "</div>";
+  h += '<div class="evacts"><button type="button" class="btn evbig" data-evsave="sig"' + (est ? "" : " disabled") + ">Guardar y seguir</button>" +
+    '<div class="row"><button type="button" class="btn ghost" data-evsave="lista"' + (est ? "" : " disabled") + '>Guardar y ver la lista</button><button type="button" class="btn ghost" data-evskip="1">Saltar</button>' +
+    (evMia(c, a.id, tp.id) ? '<button type="button" class="btn ghost evdel" data-evdel="1">Borrar mi evaluación</button>' : "") + "</div></div>";
+  return h; }
+function evPasoFin(c) { var tp = evTp(c), l = evAlumnos(c, EV.eq), eqs = evEquipos(c), sig = eqs.filter(function (e) { return e !== EV.eq && evAvance(c, EV.tp, evAlumnos(c, e)).m < evAlumnos(c, e).length; })[0];
+  return '<div class="evfin"><span class="evico">✅</span><h3>' + (EV.eq === "__todos" ? "Evaluaste a todos" : "Equipo " + esc(EV.eq) + " completo") + '</h3><p class="hint">' + esc(tp ? tp.nombre : "") + "</p></div>" +
+    l.map(function (a) { var m = evMia(c, a.id, EV.tp), e = evalTP(c, a, tp);
+      return '<div class="evitem estatic">' + fotoAv(a) + '<span class="evtx"><b>' + esc(a.nombre) + '</b><span class="hint">' + (m ? "Tu evaluación: " + fx(m.est, m.modo === "t" ? 1 : 0) + " ★" : "Sin tu evaluación") + "</span></span><span class=\"evside\">" + (e ? notaTag(e.nota) : "") + "</span></div>"; }).join("") +
+    '<div class="evacts">' + (sig ? '<button type="button" class="btn evbig" data-eveq="' + esc(sig) + '">Seguir con ' + esc(sig) + "</button>" : "") +
+    '<div class="row"><button type="button" class="btn ghost" data-evgo="tp">Elegir otro TP</button><button type="button" class="btn ghost" data-modal="cuadro">📊 Ver cuadro general</button></div></div>'; }
+function evrHtml(c) {
+  var tit = { tp: "¿Qué TP evaluás?", eq: "¿Qué equipo?", al: "¿A quién evaluás?", modo: "¿Cómo evaluás?", eval: "Evaluación", fin: "¡Listo!" }[EV.paso] || "Evaluar";
+  var cuerpo = c.cerrado ? '<p class="hint">El cuatrimestre está cerrado: un administrador tiene que reabrirlo para evaluar.</p>' :
+    EV.paso === "tp" ? evPasoTp(c) : EV.paso === "eq" ? evPasoEq(c) : EV.paso === "al" ? evPasoAl(c) : EV.paso === "modo" ? evPasoModo(c) : EV.paso === "eval" ? evPasoEval(c) : evPasoFin(c);
+  return '<div class="mback evback" data-mclose="1"><div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="mtit"><div class="grab" aria-hidden="true"></div><div class="mhead"><h2 id="mtit">' + tit + '</h2><button class="btn ghost small" data-mclose="1">Cerrar</button></div>' +
+    (EV.paso !== "tp" ? evCabecera(c) : "") + '<div class="evbody">' + cuerpo + "</div></div></div>"; }
+function evGuardar(c) { var a = EV.al, tp = EV.tp, d = evDoc(), b = EV.borr;
+  if (b.modo === "g") { c.evals[a] = c.evals[a] || {}; c.evals[a][tp] = c.evals[a][tp] || {}; c.evals[a][tp][d] = b.g; setPref(c, a, tp, d, "g"); }
+  else { c.evalsT = c.evalsT || {}; var o1 = (c.evalsT[a] = c.evalsT[a] || {}), o2 = (o1[tp] = o1[tp] || {}), t = {}; Object.keys(b.t).forEach(function (k) { if (b.t[k]) t[k] = b.t[k]; });
+    if (Object.keys(t).length) o2[d] = t; else delete o2[d]; setPref(c, a, tp, d, null); }
+  EV.modoTp[tp] = b.modo; }
+function evSiguiente(c) { var l = evAlumnos(c, EV.eq), i = l.findIndex(function (x) { return x.id === EV.al; });
+  for (var k = 1; k <= l.length; k++) { var x = l[(i + k) % l.length]; if (!evMia(c, x.id, EV.tp)) return x; } return null; }
+function evIr(c, al) { EV.al = al.id; if (!EV.modoTp[EV.tp] && !evMia(c, al.id, EV.tp)) { EV.paso = "modo"; return; } EV.paso = "eval"; evPrepararBorrador(c); }
+document.addEventListener("click", function (e) {
+  var t = e.target.closest && e.target.closest("[data-evgo],[data-evtp],[data-eveq],[data-eval],[data-evmodoini],[data-evmodo],[data-evg],[data-evtn],[data-evsave],[data-evskip],[data-evdel],[data-evabrir],[data-evdet],[data-evdettp],[data-cqeq]"); if (!t) return;
+  var c = C(), d = t.dataset; e.preventDefault();
+  if (d.evabrir !== undefined) { evAbrir(d.evabrir ? { tp: d.evabrir, paso: "eq" } : {}); return; }
+  if (d.evdet) { S.cqAl = d.evdet; S.modal = "cuadroal"; render(); return; }
+  if (d.evdettp) { var al0 = c.alumnos.filter(function (x) { return x.id === S.cqAl; })[0]; EV.tp = d.evdettp; EV.eq = al0 ? evEqNom(al0) : "__todos"; EV.guardados = []; evIr(c, al0); S.modal = "evr"; render(); return; }
+  if (d.cqeq !== undefined) { S.cqEq = d.cqeq || null; render(); return; }
+  if (c.cerrado) return;
+  if (d.evgo) { EV.paso = d.evgo; if (d.evgo === "tp") { EV.eq = null; EV.al = null; } if (d.evgo === "eq") EV.al = null; }
+  else if (d.evtp) { EV.tp = d.evtp; EV.paso = evEquipos(c).length > 1 ? "eq" : "al"; if (EV.paso === "al") EV.eq = "__todos"; }
+  else if (d.eveq) { EV.eq = d.eveq; EV.al = null; EV.paso = "al"; }
+  else if (d.eval) { var al = c.alumnos.filter(function (x) { return x.id === d.eval; })[0]; if (al) evIr(c, al); }
+  else if (d.evmodoini) { EV.modoTp[EV.tp] = d.evmodoini; EV.paso = "eval"; evPrepararBorrador(c); EV.borr.modo = d.evmodoini; }
+  else if (d.evmodo) { EV.borr.modo = d.evmodo; }
+  else if (d.evg) { var n = Number(d.evg); EV.borr.g = EV.borr.g === n ? 0 : n; }
+  else if (d.evtn) { var tid = d.evt, nn = Number(d.evtn); EV.borr.t[tid] = EV.borr.t[tid] === nn ? 0 : nn; }
+  else if (d.evsave) { evGuardar(c); var nom = (evAl(c) || {}).nombre || ""; toast("Guardado: " + String(nom).split(" ")[0]);
+    if (d.evsave === "lista") EV.paso = "al"; else { var s2 = evSiguiente(c); if (s2) { EV.al = s2.id; evPrepararBorrador(c); } else EV.paso = "fin"; } }
+  else if (d.evskip) { var l = evAlumnos(c, EV.eq), i = l.findIndex(function (x) { return x.id === EV.al; }), nx = l[i + 1]; if (nx) { EV.al = nx.id; evPrepararBorrador(c); } else EV.paso = "al"; }
+  else if (d.evdel) { var dd = evDoc(); if (c.evals[EV.al] && c.evals[EV.al][EV.tp]) delete c.evals[EV.al][EV.tp][dd]; if (c.evalsT && c.evalsT[EV.al] && c.evalsT[EV.al][EV.tp]) delete c.evalsT[EV.al][EV.tp][dd]; setPref(c, EV.al, EV.tp, dd, null); evPrepararBorrador(c); toast("Evaluación borrada"); }
+  render();
+  var body = document.querySelector(".evbody"); if (body && (d.evtp || d.eveq || d.evgo || d.evsave || d.evskip || d.eval)) body.scrollTop = 0;
+});
+document.addEventListener("input", function (e) { if (e.target.id !== "evQ") return; var q = norm(e.target.value.trim());
+  document.querySelectorAll("[data-evtp]").forEach(function (b) { b.hidden = !!q && b.dataset.n.indexOf(q) < 0; });
+  document.querySelectorAll(".evsec").forEach(function (s) { s.hidden = !!q; }); });
+
+// ═══════════════ Cuadro general en tarjetas ═══════════════
+function cuadroHtml(c) {
+  var eqs = evEquipos(c), sel = S.cqEq && eqs.indexOf(S.cqEq) >= 0 ? S.cqEq : null, umb = c.umbralParcial === undefined ? 100 : c.umbralParcial;
+  var tps1 = c.tps.filter(function (t) { return t.parte !== 2; }), tps2 = c.tps.filter(function (t) { return t.parte === 2; });
+  function tira(a) { function cel(t) { var e = evalTP(c, a, t), p = evPla(c, a.id, t.id), col = e ? colorNota(e.nota) : p === "R" ? "#FF9F0A" : "var(--fill)";
+      return '<i style="background:' + col + '" title="' + esc(t.nombre) + ": " + (e ? fx(e.nota, 1) : p === "R" ? "Recupera" : "pendiente") + '"></i>'; }
+    return '<span class="tira">' + tps1.map(cel).join("") + (tps2.length ? '<b class="sep"></b>' + tps2.map(cel).join("") : "") + "</span>"; }
+  var chips = '<div class="row cqchips"><button type="button" class="chip' + (!sel ? " on" : "") + '" data-cqeq="">Todos</button>' + eqs.map(function (e) { return '<button type="button" class="chip' + (sel === e ? " on" : "") + '" data-cqeq="' + esc(e) + '">' + esc(e) + "</button>"; }).join("") + "</div>";
+  var cuerpo = (sel ? [sel] : eqs).map(function (e) { var l = evAlumnos(c, e), rs = l.map(function (a) { return calc(c, a); }), fin = rs.map(function (r) { return r.final; }).filter(function (v) { return v !== null && v !== undefined; });
+    var prom = fin.length ? fin.reduce(function (s, v) { return s + v; }, 0) / fin.length : null;
+    return '<section class="cqeq"><div class="cqhead"><h3>' + esc(e) + '</h3><span class="hint">' + l.length + " alumno" + (l.length !== 1 ? "s" : "") + "</span>" + (prom !== null ? '<span class="cqprom">Promedio <b>' + fx(prom, 1) + "</b></span>" : "") + '</div><div class="cqgrid">' +
+      l.map(function (a, i) { var r = rs[i], par = r.avance < umb, as = typeof asistenciaPct === "function" ? asistenciaPct(c, a) : null;
+        return '<button type="button" class="cqcard" data-evdet="' + a.id + '"><span class="cqtop">' + fotoAv(a) + '<span class="evtx"><b>' + esc(a.nombre) + '</b><span class="hint">Avance ' + Math.round(r.avance) + "%" + (as !== null && as !== undefined ? " · Asistencia " + Math.round(as) + "%" : "") + "</span></span>" +
+          '<span class="cqnota">' + (r.final !== null && r.final !== undefined ? notaTag(r.final) : '<span class="hint">—</span>') + (par ? '<span class="pill par">P</span>' : "") + "</span></span>" + tira(a) + "</button>"; }).join("") + "</div></section>"; }).join("");
+  return '<div class="mback evback" data-mclose="1"><div class="modal sheet ancho" role="dialog" aria-modal="true" aria-labelledby="mtit"><div class="grab" aria-hidden="true"></div><div class="mhead"><h2 id="mtit">Cuadro general</h2><div class="row"><button type="button" class="btn small" data-evabrir="">⭐ Evaluar</button><button class="btn ghost small" data-mclose="1">Cerrar</button></div></div>' +
+    '<p class="hint">Cada cuadradito es un TP (1ra parte | 2da parte): el color es la nota y el gris significa pendiente. Tocá un alumno para ver el detalle o evaluarlo.</p>' + chips + '<div class="evbody">' + cuerpo + "</div></div></div>"; }
+function cuadroAlHtml(c) { var a = c.alumnos.filter(function (x) { return x.id === S.cqAl; })[0]; if (!a) return ""; var r = calc(c, a);
+  var filas = c.tps.map(function (t) { var e = evalTP(c, a, t), m = evMia(c, a.id, t.id), p = evPla(c, a.id, t.id);
+    return '<button type="button" class="evitem" data-evdettp="' + t.id + '"><span class="evtx"><b>' + esc(t.nombre) + '</b><span class="hint">' + (t.parte === 2 ? "2da" : "1ra") + " parte · " + pctTxt(t.peso) + "%" + (m ? " · tu evaluación " + fx(m.est, m.modo === "t" ? 1 : 0) + " ★" : "") + (p === "R" ? " · Recupera" : "") + '</span></span><span class="evside">' + (e ? notaTag(e.nota) : '<span class="evpen">Pendiente</span>') + "</span></button>"; }).join("");
+  return '<div class="mback evback" data-mclose="1"><div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="mtit"><div class="grab" aria-hidden="true"></div><div class="mhead"><button class="btn ghost small" data-modal="cuadro">‹ Cuadro</button><button class="btn ghost small" data-mclose="1">Cerrar</button></div>' +
+    '<div class="evwho">' + fotoAv(a, true) + '<div><h3 id="mtit">' + esc(a.nombre) + '</h3><span class="hint">' + esc(evEqNom(a)) + (a.tutor ? " · Tutor: " + esc(a.tutor) : "") + "</span></div>" + '<span class="cqnota">' + (r.final !== null && r.final !== undefined ? notaTag(r.final) : "") + "</span></div>" +
+    '<p class="hint">Tocá un TP para evaluarlo.</p><div class="evbody">' + filas + "</div></div></div>"; }
+
+// ═══════════════ Alta rápida de alumnos ═══════════════
+function altaHtml(c) { var eqs = c.equipos.length ? c.equipos : evEquipos(c).filter(function (e) { return e !== "Sin equipo"; });
+  return '<div class="mback evback" data-mclose="1"><div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="mtit"><div class="grab" aria-hidden="true"></div><div class="mhead"><h2 id="mtit">Agregar alumno</h2><button class="btn ghost small" data-mclose="1">Cerrar</button></div>' +
+    (c.fuente ? '<p class="hint">📗 Este cuatrimestre toma los alumnos de la planilla de la cátedra. Lo que agregues acá queda solo en la app.</p>' : "") +
+    '<form id="fAlta" class="form" style="grid-template-columns:1fr"><label>Nombre y apellido<input type="text" id="alNom" autocomplete="off" required></label>' +
+    '<div class="form" style="grid-template-columns:1fr 1fr"><label>DNI<input type="text" inputmode="numeric" id="alDni" autocomplete="off"></label><label>Mail<input type="email" id="alMail" autocomplete="off"></label></div>' +
+    '<label>Equipo<select id="alEq"><option value="">Sin equipo</option>' + eqs.map(function (e) { return '<option' + (e === S.altaEq ? " selected" : "") + ">" + esc(e) + "</option>"; }).join("") + '<option value="__nuevo">+ Nuevo equipo…</option></select></label>' +
+    '<label id="alEqNuevoL" hidden>Nombre del equipo nuevo<input type="text" id="alEqNuevo" autocomplete="off"></label>' +
+    '<button class="btn evbig" type="submit">Guardar y agregar otro</button></form>' +
+    '<details class="altalista"><summary>Pegar una lista de alumnos</summary><p class="hint">Un alumno por renglón: nombre y apellido; DNI; mail; equipo (solo el nombre es obligatorio). Sirve copiar y pegar desde Excel.</p><textarea id="alLista" rows="5" placeholder="Ana Pérez; 40111222; ana@mail.com; SpaceMark"></textarea><button type="button" class="btn ghost" data-altalista="1">Agregar la lista</button></details></div></div>'; }
+function altaAgregar(c, nom, dni, mail, eq) { nom = String(nom || "").trim(); if (!nom) return false; var p = nom.split(/\s+/);
+  var a = { id: "a" + Date.now() + Math.floor(Math.random() * 1000), nombre: nom, nombres: p.slice(0, -1).join(" ") || nom, apellido: p.length > 1 ? p[p.length - 1] : "", dni: String(dni || "").replace(/\D/g, ""), email: String(mail || "").trim(), equipo: String(eq || "").trim(), tutor: "" };
+  if (a.equipo && c.equipos.indexOf(a.equipo) < 0) c.equipos.push(a.equipo); c.alumnos.push(a); return true; }
+document.addEventListener("change", function (e) { if (e.target.id === "alEq") { var n = document.getElementById("alEqNuevoL"); if (n) n.hidden = e.target.value !== "__nuevo"; } });
+document.addEventListener("submit", function (e) { if (e.target.id !== "fAlta") return; e.preventDefault(); e.stopImmediatePropagation(); var c = C();
+  var eq = document.getElementById("alEq").value; if (eq === "__nuevo") eq = document.getElementById("alEqNuevo").value.trim();
+  if (altaAgregar(c, document.getElementById("alNom").value, document.getElementById("alDni").value, document.getElementById("alMail").value, eq)) { S.altaEq = eq; toast("Alumno agregado"); render(); var f = document.getElementById("alNom"); if (f) f.focus(); } }, true);
+document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-altalista],[data-altaabrir]"); if (!t) return; e.preventDefault(); var c = C();
+  if (t.dataset.altaabrir) { S.modal = "alta"; render(); var f = document.getElementById("alNom"); if (f) f.focus(); return; }
+  var n = 0; String(document.getElementById("alLista").value || "").split(/\r?\n/).forEach(function (l) { var x = l.split(/\t|;/); if (altaAgregar(c, x[0], x[1], x[2], x[3])) n++; });
+  toast(n ? n + " alumnos agregados" : "No encontré nombres en la lista"); if (n) S.modal = null; render(); });
+
+// ═══════════════ Botón flotante y accesos ═══════════════
+function evrTarjeta(c) { var pend = 0; c.tps.forEach(function (t) { pend += c.alumnos.length - evAvance(c, t.id).m; });
+  return '<div class="card evhero"><div><h2>Evaluar es rápido</h2><p class="hint">Elegís el TP, el equipo y el alumno, y calificás con estrellas: en general o por tópicos. Al guardar pasa solo al siguiente.</p></div><div class="row"><button type="button" class="btn evbig" data-evabrir="">⭐ Evaluar</button><button type="button" class="btn ghost" data-modal="cuadro">📊 Cuadro general</button></div></div>'; }
+function altaBoton(c) { return '<div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-altaabrir="1">➕ Agregar alumno</button></div>'; }
+function evFab() { var b = document.getElementById("evFab"), mostrar = !!S.user && !S.modal;
+  if (!mostrar) { if (b) b.hidden = true; return; }
+  if (!b) { b = document.createElement("button"); b.id = "evFab"; b.type = "button"; b.className = "btn evfab"; b.setAttribute("data-evabrir", ""); b.innerHTML = "⭐ Evaluar"; document.body.appendChild(b); }
+  b.hidden = false; }
+
+var _mhEv = modalHtml; modalHtml = function (c) { if (S.modal === "evr") return evrHtml(c); if (S.modal === "cuadro") return cuadroHtml(c); if (S.modal === "cuadroal") return cuadroAlHtml(c); if (S.modal === "alta") return altaHtml(c); return _mhEv(c); };
+var _rEv = render; render = function () { _rEv.apply(this, arguments); try { evFab(); } catch (e) {} };
 // ───────── Traductor app ⇄ solapas del Google Sheets ─────────
 // Cada solapa tiene una columna oculta "_id" (clave única de la fila) y una columna "curso" (ej. "mkt 2026-2C").
 // Todo se guarda como texto para que Sheets no cambie fechas ni números.
@@ -2162,7 +2411,7 @@ function esStandalone() { return (window.matchMedia && matchMedia("(display-mode
 function esIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
 function botonInstalar() { var b = document.getElementById("bInstalar"); if (esStandalone() || (!PWA.ev && !esIOS())) { if (b) b.remove(); return; }
   if (!b) { b = document.createElement("button"); b.id = "bInstalar"; b.className = "btn"; b.type = "button"; b.textContent = "📲 Instalar app";
-    b.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:70;box-shadow:0 6px 18px rgba(20,30,60,.25)"; document.body.appendChild(b); } }
+    b.className = "btn ghost"; b.style.cssText = "position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:24;box-shadow:0 6px 18px rgba(20,30,60,.18)"; document.body.appendChild(b); } }
 async function instalarApp() {
   if (PWA.ev) { PWA.ev.prompt(); try { var r = await PWA.ev.userChoice; if (r.outcome === "accepted") toast("¡Listo! La app quedó instalada"); } catch (e) {} PWA.ev = null; botonInstalar(); return; }
   if (esIOS()) { S.modal = "instalarios"; render(); return; }
