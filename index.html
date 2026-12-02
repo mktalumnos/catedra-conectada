@@ -1085,7 +1085,7 @@ async function exportar(kind) {
 
 // ───────── Vistas ─────────
 function vDash(c) {
-  if (!c.alumnos.length) return '<div class="card"><h2>Este cuatrimestre todavía no tiene alumnos</h2><p class="hint">Andá a la pestaña Alumnos y cargá el primero. El dashboard se arma solo a medida que evalúes.</p></div>';
+  if (!c.alumnos.length) return '<div class="card"><h2>Este cuatrimestre todavía no tiene alumnos</h2><p class="hint">' + (veP() ? "Agregalos a mano (de a uno o pegando una lista) o vinculá la planilla de la cátedra para que se carguen solos." : "Un administrador tiene que cargar los alumnos o vincular la planilla de la cátedra.") + '</p>' + (veP() ? '<div class="row" style="margin-top:12px"><button type="button" class="btn" data-altaabrir="1">➕ Agregar alumnos</button><button type="button" class="btn ghost" data-tab="config">📗 Vincular planilla</button></div>' : "") + '</div>';
   var rows = filas(c).map(function (a) { return { a: a, r: calc(c, a) }; });
   var con = rows.filter(function (x) { return x.r.final !== null; }).sort(function (x, y) { return y.r.final - x.r.final || y.r.bruto - x.r.bruto; });
   var apr = con.filter(function (x) { return x.r.final >= 4; }).length;
@@ -2027,7 +2027,7 @@ document.addEventListener("click", function (e) { var t = e.target.closest && e.
 function evrTarjeta(c) { var pend = 0; c.tps.forEach(function (t) { pend += c.alumnos.length - evAvance(c, t.id).m; });
   return '<div class="card evhero"><div><h2>Evaluar es rápido</h2><p class="hint">Elegís el TP, el equipo y el alumno, y calificás con estrellas: en general o por tópicos. Al guardar pasa solo al siguiente.</p></div><div class="row"><button type="button" class="btn evbig" data-evabrir="">⭐ Evaluar</button><button type="button" class="btn ghost" data-modal="cuadro">📊 Cuadro general</button></div></div>'; }
 function altaBoton(c) { return '<div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-altaabrir="1">➕ Agregar alumno</button></div>'; }
-function evFab() { var b = document.getElementById("evFab"), mostrar = !!S.user && !S.modal;
+function evFab() { var b = document.getElementById("evFab"), mostrar = !!S.user && !S.modal && !S.cambiando && (function () { try { return C().alumnos.length > 0; } catch (e) { return false; } })();
   if (!mostrar) { if (b) b.hidden = true; return; }
   if (!b) { b = document.createElement("button"); b.id = "evFab"; b.type = "button"; b.className = "btn evfab"; b.setAttribute("data-evabrir", ""); b.innerHTML = "⭐ Evaluar"; document.body.appendChild(b); }
   b.hidden = false; }
@@ -2319,11 +2319,17 @@ function demoBanner() { var c = C(), h = "";
   if (c.fuente && FU.err) h += '<div class="demo" style="border-style:solid;border-color:var(--bad)">⚠ No se pudo leer la planilla de la cátedra: ' + esc(FU.err) + "</div>";
   else if (c.fuente && FU.P[cid]) h += '<details class="demo" style="border-style:solid;border-color:var(--good)"><summary style="cursor:pointer">📗 <b>Datos en vivo</b> de la planilla ' + esc(m.nombre || "de la cátedra") + " · leída " + hora(FU.t[cid] || Date.now()) + (av.length ? " · " + av.length + " aviso" + (av.length > 1 ? "s" : "") : "") + '</summary><div style="margin-top:6px">La app toma de la planilla solo los datos (alumnos, fichas, notas por TP, asistencia, concepto y ponderación) y hace todos los cálculos con las reglas de la cátedra: Concepto fuera de los TPs (su % se reparte entre los demás TPs de su parte) y ajuste por concepto 30% 1ra + 70% 2da (+0,5 con 9 o 10, −0,5 con menos de 5, −1 con 2). "Recupera" no suma todavía y "Ausente" cuenta como 2. Lo que viene de la planilla se corrige en la planilla: la app se actualiza sola en un minuto.' + (av.length ? "<ul>" + av.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div></details>";
   else if (c.fuente) h += '<div class="demo">📗 Leyendo la planilla de la cátedra…</div>';
+  if (!c.alumnos.length && !c.fuente && SYNC.ver[cid] === undefined && !c._nuevo) { var otros = Object.keys(S.cursos).filter(function (k) { return k !== S.anio + "-" + S.cuatri && (S.cursos[k].alumnos || []).length; }).sort();
+    h += '<div class="card evhero"><div><h2>' + esc(CATN[S.cat]) + " · " + S.anio + " " + S.cuatri + ' todavía no tiene datos</h2><p class="hint">' + (veP() ? "Podés vincular la planilla de la cátedra o agregar los alumnos a mano." : "Un administrador tiene que cargar los alumnos o vincular la planilla.") + '</p></div><div class="row">' +
+      (otros.length ? '<button type="button" class="btn ghost" data-ircurso="' + otros[otros.length - 1] + '">Ir a ' + otros[otros.length - 1].replace("-", " ") + "</button>" : "") +
+      (veP() ? '<button type="button" class="btn ghost" data-tab="config">Vincular planilla</button><button type="button" class="btn" data-altaabrir="1">➕ Agregar alumnos</button>' : "") + "</div></div>"; }
   return h; }
 
 // ───────── Sincronización con el Sheets ─────────
 var SYNC = { snap: {}, ver: {}, busy: false, again: false, err: "", t: 0, h: null, pull: {} };
 function syncProgramar() { if (!S.real || !S.user || !TK) return; clearTimeout(SYNC.h); SYNC.h = setTimeout(syncPush, 1200); }
+var _pendC = { t: 0, v: [] };
+function hayPendientes() { if (Date.now() - _pendC.t > 1500) { _pendC = { t: Date.now(), v: pendientes() }; } return _pendC.v.length > 0; }
 function pendientes() { var out = [];
   Object.keys(S.cursos).forEach(function (k) { var cid = cursoId(S.cat, k), c = S.cursos[k];
     if (SYNC.ver[cid] === undefined && !(c.alumnos || []).length && !c._nuevo) return;
@@ -2358,7 +2364,7 @@ async function syncPull() {
 }
 async function syncAhora() { await syncPush(); await syncPull(); await cargarFuente(S.anio + "-" + S.cuatri, true); toast(SYNC.err ? "Sin conexión: se reintenta solo" : "Sincronizado con el Sheets de la cátedra"); }
 function txtSync() { var el = document.getElementById("sync"); if (!el) return;
-  el.textContent = SYNC.busy ? "☁ Guardando en Sheets…" : SYNC.err ? "⚠ Sin conexión · reintentando" : (S.user && pendientes().length) ? "☁ Cambios por guardar…" : "☁ Guardado en Sheets " + hora(SYNC.t || Date.now()); }
+  el.textContent = SYNC.busy ? "☁ Guardando en Sheets…" : SYNC.err ? "⚠ Sin conexión · reintentando" : (S.user && hayPendientes()) ? "☁ Cambios por guardar…" : "☁ Guardado en Sheets " + hora(SYNC.t || Date.now()); }
 function marcarSync() { syncAhora(); }
 setInterval(function () { if (S.user && TK && document.visibilityState === "visible") { syncPull(); if (FU.pend && !editando()) { FU.pend = false; initCurso(); render(); } } }, 30000);
 setInterval(function () { if (S.user && TK && document.visibilityState === "visible") cargarFuentes(); }, 60000);
@@ -2387,9 +2393,17 @@ function aplicarCarga(r) {
 }
 function sesionVencida() { TK = null; try { sessionStorage.removeItem("cc_tk"); } catch (e) {} S.user = null; S.modal = null; S.loginErr = "Tu sesión venció. Volvé a ingresar."; render(); }
 async function cambiarCat(cat) {
-  if (cat === S.cat) return; await syncPush();
-  try { toast("Cargando " + CATN[cat] + "…"); var r = await api("sesion", { cat: cat }); logc("Pasó a " + CATN[cat]); aplicarCarga(r); } catch (e) { toast(e.message); render(); }
+  if (cat === S.cat || S.cambiando) return;
+  S.cambiando = cat; S.modal = null; render();
+  try { await syncPush(); var r = await api("sesion", { cat: cat }); S.cambiando = null; aplicarCarga(r); logc("Abrió " + CATN[cat]); render(); }
+  catch (e) { S.cambiando = null; render(); toast("No se pudo abrir " + CATN[cat] + ": " + (e.message || "sin conexión") + ". Seguís en " + CATN[S.cat] + "."); }
 }
+// Mientras se cambia de cátedra no se muestra nada de la anterior (evita ver alumnos de otra cátedra)
+var _rCat = render; render = function () { _rCat.apply(this, arguments);
+  var sc = document.getElementById("selCat");
+  if (S.cambiando) { var v = document.getElementById("view"); if (v) v.innerHTML = '<div class="card" style="text-align:center;padding:48px 20px"><h2>Abriendo ' + esc(CATN[S.cambiando]) + '…</h2><p class="hint">Trayendo alumnos, notas y asistencia del Sheets de la cátedra.</p></div>';
+    if (sc) { sc.value = S.cambiando; sc.disabled = true; } var tb = document.getElementById("tabs"); if (tb) tb.style.visibility = "hidden"; }
+  else { if (sc) sc.disabled = false; var tb2 = document.getElementById("tabs"); if (tb2) tb2.style.visibility = ""; } };
 function vLoginReal(c) {
   if (!apiLista()) return '<div class="card" style="max-width:520px;margin:24px auto"><h2>Falta un paso de instalación</h2><p class="hint">Esta página todavía no conoce la dirección del servidor (Apps Script). Ejecutá el instalador (instalar.bat) o pedile al administrador que lo haga.</p></div>';
   if (S.cargando) return '<div class="card" style="max-width:460px;margin:24px auto;text-align:center"><h2>Cargando…</h2><p class="hint">Trayendo los datos del Sheets de la cátedra.</p></div>';
@@ -2434,6 +2448,7 @@ function avisoMails(c, tp) { return avisoLista(c, tp).filter(function (z) { retu
   return { email: z.a.email, asunto: AVSUB[tp], texto: AVMSG[tp].replace("{n}", String(z.a.nombres || z.a.nombre || "").split(" ")[0]).replace("{d}", z.dato) }; }); }
 function descargaLocal(o) { var blob = new Blob([o.data], { type: "application/octet-stream" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = o.filename; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); return Promise.resolve(); }
 
+document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-ircurso]"); if (!t) return; e.preventDefault(); var k = t.dataset.ircurso.split("-"); S.anio = k[0]; S.cuatri = k[1]; LAST = { k: null, j: null }; initCurso(); render(); });
 // ───────── Acciones que pasan por el servidor (se atienden antes que las de la app) ─────────
 function corta(e) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
 document.addEventListener("submit", async function (e) {
