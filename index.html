@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1B3A6B"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cátedra"><title>Cátedra Conectada</title></head><body>
 <title>Cátedra Conectada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1555,7 +1555,7 @@ var ALU_CAMPOS = ["apellido", "nombres", "nombre", "dni", "email", "equipo", "tu
   "estadoCivil", "hijos", "cantHijos", "calle", "nro", "localidad", "secundario", "universitarios", "otrosEstudios", "matAprobadas", "matPendientes", "materias",
   "posibRecibirse", "cursoAntes", "veces", "cuatriCurso", "btAnterior", "empresa", "ramo", "cargo", "antiguedad", "area", "idiomas", "computacion", "expectativas", "observaciones", "foto"];
 var SCHEMA = {
-  Cursos: ["_id", "curso", "catedra", "anio", "cuatri", "cerrado", "umbralParcial", "equipos", "pesosGrupo", "topDef", "avisos", "agenda", "provisorio", "actualizado"],
+  Cursos: ["_id", "curso", "catedra", "anio", "cuatri", "cerrado", "umbralParcial", "equipos", "pesosGrupo", "topDef", "avisos", "agenda", "provisorio", "fuente", "actualizado"],
   Docentes: ["_id", "curso", "id", "orden", "nombre", "cargo", "grupo"],
   TPs: ["_id", "curso", "id", "orden", "nombre", "parte", "peso", "entrega", "expo", "extra"],
   Alumnos: ["_id", "curso", "id", "orden"].concat(ALU_CAMPOS).concat(["extra"]),
@@ -1585,7 +1585,7 @@ function cursoAFilas(cat, k, c) {
   (c.docentes || []).forEach(function (d) { nomD[d.id] = d.nombre || ""; });
   var p = k.split("-");
   put("Cursos", "", { catedra: cat, anio: p[0], cuatri: p[1] || "", cerrado: c.cerrado ? "SI" : "NO", umbralParcial: _n(c.umbralParcial), equipos: _j(c.equipos || []),
-    pesosGrupo: _j(c.pesosGrupo), topDef: _j(c.topDef), avisos: _j(c.avisos), agenda: _j(c.agenda), provisorio: c.provisorio ? "SI" : "" });
+    pesosGrupo: _j(c.pesosGrupo), topDef: _j(c.topDef), avisos: _j(c.avisos), agenda: _j(c.agenda), provisorio: c.provisorio ? "SI" : "", fuente: _s(c.fuente) });
   (c.docentes || []).forEach(function (d, i) { put("Docentes", d.id, { id: d.id, orden: String(i), nombre: _s(d.nombre), cargo: _s(d.cargo), grupo: _s(d.grupo) }); });
   (c.tps || []).forEach(function (t, i) { var ex = {}; Object.keys(t).forEach(function (kk) { if (["id", "nombre", "parte", "peso", "entrega", "expo"].indexOf(kk) < 0) ex[kk] = t[kk]; });
     put("TPs", t.id, { id: t.id, orden: String(i), nombre: _s(t.nombre), parte: _n(t.parte), peso: _n(t.peso), entrega: _s(t.entrega), expo: _s(t.expo), extra: Object.keys(ex).length ? _j(ex) : "" }); });
@@ -1649,6 +1649,7 @@ function filasACurso(F) {
   var av = _pj(cu.avisos); if (av) c.avisos = av;
   var ag = _pj(cu.agenda); if (ag) c.agenda = ag;
   if (cu.provisorio === "SI") c.provisorio = true;
+  if (cu.fuente) c.fuente = cu.fuente;
   return c;
 }
 // Diferencias entre dos fotos de filas → operaciones para el servidor
@@ -1657,6 +1658,101 @@ function difFilas(antes, ahora) { var ops = [];
   Object.keys(antes).forEach(function (id) { if (!ahora[id]) ops.push({ t: antes[id].t, id: id, r: null }); });
   return ops; }
 if (typeof module !== "undefined") module.exports = { SCHEMA: SCHEMA, cursoAFilas: cursoAFilas, filasACurso: filasACurso, difFilas: difFilas, cursoId: cursoId };
+
+
+// ═══════════════ Lectura de la planilla de la cátedra (solo datos; los cálculos los hace la app) ═══════════════
+var FUENTE_MKT_2C26 = "1-zinrPaCjiUILPYjqQ9KitDnKauRFJpS8T5GkckFikU";
+function nT(s) { return norm(String(s == null ? "" : s)).replace(/[^a-z0-9%]+/g, " ").trim(); }
+function dniK(v) { return String(v == null ? "" : v).replace(/\D/g, ""); }
+function valPla(v) { v = String(v == null ? "" : v).trim(); if (!v || v === "-") return null;
+  if (/^recupera/i.test(v)) return "R"; if (/^ausente/i.test(v)) return "A";
+  var n = Number(v.indexOf(",") >= 0 ? v.replace(/\./g, "").replace(",", ".") : v); return isNaN(n) ? null : n; }
+function pctPla(v) { var s = String(v == null ? "" : v).replace("%", "").trim(); if (!s) return null; var n = Number(s.replace(",", ".")); return isNaN(n) ? null : n; }
+var SIGLAS = ["tp", "stp", "cvp", "np", "mkt", "ia", "recame", "locex", "remex", "dimex", "lbt", "imf", "bt"], CHICAS = ["de", "del", "la", "las", "el", "los", "en", "y", "a", "hacia", "para", "por", "con", "que"];
+function bonito(s) { return String(s).replace(/\s+/g, " ").trim().toLowerCase().split(" ").map(function (w, i) {
+  var b = w.replace(/[^a-z0-9áéíóúñü]/g, ""); if (SIGLAS.indexOf(norm(b)) >= 0) return w.toUpperCase(); if (i > 0 && CHICAS.indexOf(b) >= 0) return w; return w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); }
+function idTp(nombre) { return "tp_" + nT(nombre).replace(/ /g, "_").slice(0, 48); }
+function parecido(a, b) { a = nT(a); b = nT(b); if (!a || !b) return 0; if (a === b) return 1; if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return 0.9;
+  var A = a.split(" "), B = b.split(" "), com = A.filter(function (w) { return B.indexOf(w) >= 0; }).length; return com / Math.max(A.length, B.length); }
+function tabDe(F, pistas) { var ks = Object.keys(F); for (var i = 0; i < pistas.length; i++) { var k = ks.filter(function (x) { return nT(x).indexOf(pistas[i]) >= 0; })[0]; if (k) return F[k]; } return null; }
+
+// F = { nombreSolapa: [[celdas...]] } (valores como se ven en la planilla) → datos para el curso
+function interpretarFuente(F) {
+  var avisos = [], P = { alumnos: [], tps: [], notas: {}, asist: {}, fechasInfo: {}, concDir: {}, avisos: avisos };
+  // 1) Ponderación de TPs (Concepto fuera: su % se reparte entre los demás TPs de la parte)
+  var PO = tabDe(F, ["ponderaci"]) || [], pond = [], hp = -1;
+  for (var i = 0; i < PO.length; i++) if (nT(PO[i][0]).indexOf("trabajo practico") >= 0) { hp = i; break; }
+  if (hp < 0) avisos.push('No encontré la solapa "Ponderacion TPs".');
+  for (i = hp + 1; hp >= 0 && i < PO.length; i++) { var nm = String(PO[i][0] || "").trim(); if (!nm) continue;
+    var p1 = pctPla(PO[i][1]), p2 = pctPla(PO[i][2]), parte = p1 ? 1 : p2 ? 2 : 0; if (!parte) continue;
+    pond.push({ nombre: nm, parte: parte, pct: parte === 1 ? p1 : p2, concepto: nT(nm).indexOf("concepto") === 0 }); }
+  [1, 2].forEach(function (q) { var sum = pond.filter(function (x) { return x.parte === q && !x.concepto; }).reduce(function (s, x) { return s + x.pct; }, 0);
+    pond.forEach(function (x) { if (x.parte === q && !x.concepto) x.peso = sum ? Math.round(x.pct * 50 / sum * 100) / 100 : 0; }); });
+  [1, 2].forEach(function (q) { var l = pond.filter(function (x) { return x.parte === q && !x.concepto; }); if (!l.length) return;
+    var d = Math.round((50 - l.reduce(function (s, x) { return s + x.peso; }, 0)) * 100) / 100, big = l.slice().sort(function (a, b) { return b.peso - a.peso; })[0]; big.peso = Math.round((big.peso + d) * 100) / 100; });
+  P.tps = pond.filter(function (x) { return !x.concepto; }).map(function (x) { return { id: idTp(x.nombre), nombre: bonito(x.nombre), peso: x.peso, parte: x.parte, origen: "planilla" }; });
+  // 2) Seguimiento de notas: alumnos, Brand Team, tutor, notas por TP y concepto
+  var SN = tabDe(F, ["seguim", "notas"]) || [], hs = -1;
+  for (i = 0; i < SN.length; i++) if (SN[i].some(function (c) { return nT(c) === "nro doc"; })) { hs = i; break; }
+  if (hs < 0) avisos.push('No encontré la solapa de seguimiento de notas.');
+  var H = hs >= 0 ? SN[hs] : [], col = function (t) { for (var j = 0; j < H.length; j++) if (nT(H[j]) === t) return j; return -1; };
+  var cD = col("nro doc"), cA = col("apellido"), cN = col("nombres"), cT = col("tutor"), cB = col("brand team"), cO = col("observacion"), mapTp = {}, conc = [];
+  for (var j = Math.max(cO, cB, cT) + 1; hs >= 0 && j < H.length; j++) { var h = String(H[j] || "").trim(); if (!h) continue; var t = nT(h);
+    if (t.indexOf("nota") === 0 || t === "nota final") continue;
+    if (t.indexOf("concepto") === 0) { conc.push(j); continue; }
+    var mejor = null, ps = 0; P.tps.forEach(function (x) { var s = parecido(h, x.nombre); if (s > ps) { ps = s; mejor = x; } });
+    if (mejor && ps >= 0.6) mapTp[j] = mejor.id; else avisos.push('La columna "' + h.replace(/\s+/g, " ") + '" no está en la ponderación: no se usa.'); }
+  var dniVis = {};
+  for (i = hs + 1; hs >= 0 && i < SN.length; i++) { var r = SN[i], dn = dniK(r[cD]); if (dn.length < 6 || dniVis[dn]) continue; dniVis[dn] = 1;
+    var id = "a" + dn, ape = String(r[cA] || "").trim(), noms = String(r[cN] || "").trim();
+    P.alumnos.push({ id: id, origen: "planilla", dni: dn, apellido: bonito(ape), nombres: bonito(noms), nombre: (bonito(noms) + " " + bonito(ape)).trim(), equipo: String(r[cB] || "").trim().replace(/^-$/, ""), tutor: String(r[cT] || "").trim().replace(/\s*-\s*/g, "-") });
+    var nn = {}; Object.keys(mapTp).forEach(function (jj) { var v = valPla(r[jj]); if (v !== null) nn[mapTp[jj]] = v; }); P.notas[id] = nn;
+    if (conc.length) { var c1 = valPla(r[conc[0]]), c2 = conc.length > 1 ? valPla(r[conc[1]]) : null; P.concDir[id] = [typeof c1 === "number" ? c1 : null, typeof c2 === "number" ? c2 : null]; } }
+  var porDni = {}; P.alumnos.forEach(function (a) { porDni[a.dni] = a; });
+  function buscar(dn, mail, nombre) { if (dn && porDni[dn]) return porDni[dn]; var ml = String(mail || "").trim().toLowerCase();
+    if (ml) { var x = P.alumnos.filter(function (a) { return a.email && a.email.toLowerCase() === ml; })[0]; if (x) return x; }
+    var tk = nT(nombre).split(" ").filter(function (w) { return w.length > 2; }); if (tk.length < 2) return null;
+    return P.alumnos.filter(function (a) { var an = nT(a.nombre + " " + (a.apellido || "")); return tk.every(function (w) { return an.indexOf(w) >= 0; }); })[0] || null; }
+  // 3) Fichas: datos personales (por DNI o, si no coincide, por nombre)
+  var FI = tabDe(F, ["fichas"]) || [], fil = null;
+  for (i = 0; i < Math.min(FI.length, 12) && !fil; i++) if (typeof mapaColumnas === "function" && mapaColumnas(FI[i])) fil = filasDeTabla(FI.slice(i));
+  (fil || []).forEach(function (f) { var a = buscar(dniK(f.dni), f.email, f.nombre); if (!a) return;
+    Object.keys(f).forEach(function (k) { if (["id", "equipo", "tutor", "dni", "nombre", "apellido", "nombres"].indexOf(k) >= 0) return; if (f[k] !== "" && f[k] != null) a[k] = f[k]; });
+    if (!a.equipo && f.equipo && !/definir/i.test(f.equipo)) a.equipo = f.equipo; });
+  if (!fil) avisos.push('No encontré la solapa "Fichas" (datos personales).');
+  // 4) Presentes: asistencia por clase (una fecha cuenta como clase si alguien estuvo presente)
+  var PR = tabDe(F, ["presentes", "asistencia"]) || [], hr = -1, reF = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
+  for (i = 0; i < PR.length; i++) if (PR[i].filter(function (c) { return reF.test(String(c).trim()); }).length >= 3) { hr = i; break; }
+  if (hr >= 0) { var HP = PR[hr], cn = -1, cm = -1, cd = -1, fechas = [];
+    HP.forEach(function (c, k) { var t2 = nT(c); if (t2 === "nombre") cn = k; else if (t2 === "correo" || t2 === "mail" || t2 === "email") cm = k; else if (t2 === "dni") cd = k;
+      var m = String(c).trim().match(reF); if (m) fechas.push({ k: k, iso: m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2) }); });
+    var filas = PR.slice(hr + 1).filter(function (r) { return r[cn] && String(r[cn]).trim(); }), usadas = fechas.filter(function (f) { return filas.some(function (r) { return /^s[ií]$/i.test(String(r[f.k] || "").trim()); }); });
+    usadas.forEach(function (f) { P.asist[f.iso] = {};
+      for (var q = hr - 1; q >= 0; q--) { var lb = String(PR[q][f.k] || "").trim(); if (lb && !/^(mi[eé]r?|s[aá]b|lun|mar|jue|vie|dom)$/i.test(lb) && !/^https?:/i.test(lb)) { P.fechasInfo[f.iso] = lb; break; } } });
+    var asignados = {};
+    filas.forEach(function (r) { var a = buscar(dniK(r[cd]), r[cm], r[cn]); if (!a || asignados[a.id]) return; asignados[a.id] = 1; if (cm >= 0 && r[cm] && !a.email) a.email = String(r[cm]).trim();
+      usadas.forEach(function (f) { P.asist[f.iso][a.id] = /^s[ií]$/i.test(String(r[f.k] || "").trim()); }); });
+    P.alumnos.forEach(function (a) { if (!asignados[a.id]) avisos.push(a.nombre + " no figura en la solapa Presentes."); });
+  } else avisos.push('No encontré la solapa "Presentes".');
+  return P;
+}
+// Aplica los datos de la planilla sobre el curso: la planilla manda donde tiene datos; lo que se cargó solo en la app se conserva
+function aplicarFuente(c, P) {
+  var ex = {}; (c.alumnos || []).forEach(function (a) { ex[a.id] = a; });
+  var nuevos = P.alumnos.map(function (s) { var a = Object.assign({}, ex[s.id] || {}); Object.keys(s).forEach(function (k) { if (s[k] !== "" && s[k] != null) a[k] = s[k]; }); if (a.equipo === undefined) a.equipo = ""; return a; });
+  var ids = {}; nuevos.forEach(function (a) { ids[a.id] = 1; });
+  (c.alumnos || []).forEach(function (a) { if (!ids[a.id] && a.origen !== "planilla") nuevos.push(a); });
+  c.alumnos = nuevos;
+  var et = {}; (c.tps || []).forEach(function (t) { et[t.id] = t; });
+  var tps = P.tps.map(function (s) { return Object.assign({}, et[s.id] || {}, s); }), tid = {}; tps.forEach(function (t) { tid[t.id] = 1; });
+  (c.tps || []).forEach(function (t) { if (!tid[t.id] && t.origen !== "planilla") tps.push(t); });
+  c.tps = tps;
+  c.notas = P.notas; c.concDir = P.concDir;
+  c.asist = c.asist || {}; Object.keys(P.asist).forEach(function (f) { c.asist[f] = Object.assign({}, c.asist[f] || {}, P.asist[f]); });
+  c.fechasInfo = Object.assign({}, c.fechasInfo || {}, P.fechasInfo);
+  var eq = []; c.alumnos.forEach(function (a) { if (a.equipo && eq.indexOf(a.equipo) < 0) eq.push(a.equipo); }); (c.equipos || []).forEach(function (e) { if (eq.indexOf(e) < 0) eq.push(e); }); c.equipos = eq;
+  c.provisorio = true;
+}
 
 
 // ═══════════════ VERSIÓN REAL: conexión con Apps Script + Google Sheets ═══════════════
@@ -1686,15 +1782,17 @@ function avisosOf(c) { return Object.assign({ asis: false, tps: false, riesgo: f
 function guardar() { try { localStorage.setItem("cc_prefs", JSON.stringify({ cat: S.cat, lgMail: S.lgMailOk || "" })); } catch (e) {} syncProgramar(); }
 function cursoBase(cat) {
   var b = demoCurso(42, 0, 0, cat);
-  var tps = cat === "mkt" ? TPS_MKT.map(function (t, i) { return { id: "t" + (i + 1), nombre: t[0], peso: t[2], parte: t[1] }; }) : [];
-  return { docentes: b.docentes, pesosGrupo: b.pesosGrupo, tps: tps, equipos: cat === "mkt" ? ["Marketing Gourmet", "Mindset Rockers", "SpaceMark"] : [], topDef: b.topDef };
+  return { docentes: b.docentes, pesosGrupo: b.pesosGrupo, tps: [], equipos: cat === "mkt" ? ["Marketing Gourmet", "Mindset Rockers", "SpaceMark"] : [], topDef: b.topDef };
 }
 function C() { var k = S.anio + "-" + S.cuatri;
   if (!S.cursos[k]) { var ks = Object.keys(S.cursos).sort(), base = ks.length ? S.cursos[ks[ks.length - 1]] : cursoBase(S.cat); S.cursos[k] = cursoVacio(base); }
   return S.cursos[k]; }
 function demoBanner() { var c = C(), h = "";
   if (SYNC.err) h += '<div class="demo" style="border-style:solid;border-color:var(--bad)">⚠ ' + esc(SYNC.err) + " Los cambios quedan en esta pantalla y se guardan solos cuando vuelva la conexión.</div>";
-  if (c.provisorio) h += '<details class="demo" style="border-style:solid;border-color:var(--warn)"><summary style="cursor:pointer"><b>Notas provisorias</b> importadas de la planilla MKT 2C 2026</summary><div style="margin-top:6px">Notas (escala 1 a 10), asistencia y concepto tomados de la planilla. Ponderación de TPs según la solapa "Ponderacion TPs", repartida sin el Concepto. Concepto como ajuste: 30% 1ra + 70% 2da; +0,5 con 9 o 10, −0,5 con menos de 5, −1 con 2. "Recupera" no suma todavía y "Ausente" cuenta como 2.</div></details>';
+  var cid = cursoId(S.cat, S.anio + "-" + S.cuatri), m = FU.meta[cid] || {}, av = (FU.P[cid] || {}).avisos || [];
+  if (c.fuente && FU.err) h += '<div class="demo" style="border-style:solid;border-color:var(--bad)">⚠ No se pudo leer la planilla de la cátedra: ' + esc(FU.err) + "</div>";
+  else if (c.fuente && FU.P[cid]) h += '<details class="demo" style="border-style:solid;border-color:var(--good)"><summary style="cursor:pointer">📗 <b>Datos en vivo</b> de la planilla ' + esc(m.nombre || "de la cátedra") + " · leída " + hora(FU.t[cid] || Date.now()) + (av.length ? " · " + av.length + " aviso" + (av.length > 1 ? "s" : "") : "") + '</summary><div style="margin-top:6px">La app toma de la planilla solo los datos (alumnos, fichas, notas por TP, asistencia, concepto y ponderación) y hace todos los cálculos con las reglas de la cátedra: Concepto fuera de los TPs (su % se reparte entre los demás TPs de su parte) y ajuste por concepto 30% 1ra + 70% 2da (+0,5 con 9 o 10, −0,5 con menos de 5, −1 con 2). "Recupera" no suma todavía y "Ausente" cuenta como 2. Lo que viene de la planilla se corrige en la planilla: la app se actualiza sola en un minuto.' + (av.length ? "<ul>" + av.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div></details>";
+  else if (c.fuente) h += '<div class="demo">📗 Leyendo la planilla de la cátedra…</div>';
   return h; }
 
 // ───────── Sincronización con el Sheets ─────────
@@ -1727,16 +1825,17 @@ async function syncPull() {
     if (editando()) { cids.forEach(function (cid) { SYNC.pull[cid] = 1; }); return; }
     for (var i = 0; i < cids.length; i++) { var cid = cids[i];
       var k = cid.slice(S.cat.length + 1), q = await api("curso", { curso: cid }); if (pendientes().length) { SYNC.pull[cid] = 1; continue; }
-      var c2 = filasACurso(q.filas); S.cursos[k] = c2; SYNC.snap[cid] = cursoAFilas(S.cat, k, c2); SYNC.ver[cid] = q.ver; cambio = true;
+      var c2 = filasACurso(q.filas); SYNC.snap[cid] = cursoAFilas(S.cat, k, c2); if (FU.P[cid] && c2.fuente) { aplicarFuente(c2, FU.P[cid]); c2._fuOk = true; } S.cursos[k] = c2; SYNC.ver[cid] = q.ver; cambio = true;
       if (k === S.anio + "-" + S.cuatri) LAST = { k: k, j: cj(c2) }; }
     if (cambio) { initCurso(); render(); }
   } catch (e) { if (e.code === "sesion") sesionVencida(); }
 }
-async function syncAhora() { await syncPush(); await syncPull(); toast(SYNC.err ? "Sin conexión: se reintenta solo" : "Sincronizado con el Sheets de la cátedra"); }
+async function syncAhora() { await syncPush(); await syncPull(); await cargarFuente(S.anio + "-" + S.cuatri, true); toast(SYNC.err ? "Sin conexión: se reintenta solo" : "Sincronizado con el Sheets de la cátedra"); }
 function txtSync() { var el = document.getElementById("sync"); if (!el) return;
   el.textContent = SYNC.busy ? "☁ Guardando en Sheets…" : SYNC.err ? "⚠ Sin conexión · reintentando" : (S.user && pendientes().length) ? "☁ Cambios por guardar…" : "☁ Guardado en Sheets " + hora(SYNC.t || Date.now()); }
 function marcarSync() { syncAhora(); }
-setInterval(function () { if (S.user && TK && document.visibilityState === "visible") syncPull(); }, 30000);
+setInterval(function () { if (S.user && TK && document.visibilityState === "visible") { syncPull(); if (FU.pend && !editando()) { FU.pend = false; initCurso(); render(); } } }, 30000);
+setInterval(function () { if (S.user && TK && document.visibilityState === "visible") cargarFuentes(); }, 60000);
 window.addEventListener("focus", function () { if (S.user && TK) syncPull(); });
 window.addEventListener("beforeunload", function (e) { if (S.user && (pendientes().length || SYNC.busy)) { syncPush(); e.preventDefault(); e.returnValue = ""; } });
 setInterval(function () { if (!S.user && TK) { TK = null; try { sessionStorage.removeItem("cc_tk"); } catch (e) {} } }, 5000);
@@ -1754,6 +1853,9 @@ function aplicarCarga(r) {
   var kk = ks.indexOf(act) >= 0 ? act : ks.length ? ks[ks.length - 1] : act; S.anio = kk.split("-")[0]; S.cuatri = kk.split("-")[1];
   S.user = r.yo.id; S.lgMailOk = r.yo.email; S.tab = "dash"; S.filtro = ""; S.equiposSel = []; S.fichaId = null; S.modal = null; S.cumpleVisto = false; S.lastAct = Date.now();
   S.loginErr = ""; S.forgotMsg = ""; LAST = { k: null, j: null }; UND = [];
+  if (r.cat === "mkt") { if (!S.cursos["2026-2C"]) { var a0 = S.anio, q0 = S.cuatri; S.anio = "2026"; S.cuatri = "2C"; C(); S.anio = a0; S.cuatri = q0; }
+    var c26 = S.cursos["2026-2C"]; if (c26.fuente === undefined) { c26.fuente = FUENTE_MKT_2C26; c26._nuevo = true; } }
+  FU.P = {}; FU.h = {}; FU.meta = {}; FU.t = {}; FU.err = ""; setTimeout(cargarFuentes, 0);
   try { sessionStorage.setItem("cc_cat", r.cat); } catch (e) {}
   initCurso(); render();
 }
@@ -1777,17 +1879,28 @@ async function iniciarReal() {
   try { var p = await api("publico", {}); S.users = p.docentes; render(); } catch (e) { S.loginErr = e.message; render(); }
 }
 
-// ───────── Importación inicial (planilla MKT 2C 2026) ─────────
-async function importar2C2026() {
-  var r = await api("datosIniciales", { cat: "mkt" }); REALES = r.datos.reales; NOTAS_DATA = r.datos.notas; ASIST_DATA = r.datos.asist;
-  var c = demoCurso(42, 0, 0, "mkt"); cargarReales(c); cargarNotas(c);
-  c.log = []; c.avisos = { asis: false, tps: false, riesgo: false, cumple: false }; c.cerrado = false; c._nuevo = true;
-  S.cursos["2026-2C"] = c; S.anio = "2026"; S.cuatri = "2C"; LAST = { k: null, j: null }; UND = []; initCurso();
-  logc("Importó los datos de la planilla MKT 2C 2026 (21 alumnos, notas, asistencia y concepto)");
+// ───────── Planilla de la cátedra: lectura en vivo ─────────
+var FU = { P: {}, h: {}, meta: {}, t: {}, err: "", pend: false };
+async function cargarFuente(k, forzar) {
+  var c = S.cursos[k]; if (!c || !c.fuente || !S.user || !TK) return; var cid = cursoId(S.cat, k);
+  if (SYNC.ver[cid] === undefined || pendientes().some(function (x) { return x.cid === cid && x.d.some(function (o) { return o.t === "Cursos"; }); })) await syncPush();
+  try { var r = await api("fuente", { curso: cid, h: forzar ? null : FU.h[cid] }); if (r.sin) return;
+    var nuevo = false; if (!r.igual || !FU.P[cid]) { if (r.igual) { r = await api("fuente", { curso: cid, h: null }); }
+      FU.P[cid] = interpretarFuente(r.F); FU.h[cid] = r.h; FU.meta[cid] = { nombre: r.nombre, url: r.url }; nuevo = true; }
+    FU.t[cid] = Date.now(); var habiaErr = !!FU.err; FU.err = "";
+    var c1 = S.cursos[k]; if (!c1 || !c1.fuente) return;
+    if (nuevo || !c1._fuOk) { var antes = cj(c1); aplicarFuente(c1, FU.P[cid]); c1._fuOk = true; if (k === S.anio + "-" + S.cuatri) LAST = { k: k, j: cj(c1) };
+      if (cj(c1) !== antes || habiaErr || nuevo) { if (editando()) FU.pend = true; else { initCurso(); render(); } } }
+    else if (habiaErr) render();
+  } catch (e) { if (e.code === "sesion") return sesionVencida(); var otro = FU.err !== e.message; FU.err = e.message || "Error al leer la planilla"; if (otro && !editando()) render(); }
 }
+async function cargarFuentes() { var ks = Object.keys(S.cursos).filter(function (k) { return S.cursos[k].fuente; }); for (var i = 0; i < ks.length; i++) await cargarFuente(ks[i]); }
 function botonesDatos(c) {
-  if (!veP() || S.cat !== "mkt" || S.anio + "-" + S.cuatri !== "2026-2C" || c.alumnos.length) return "";
-  return '<div class="card"><h3>Datos iniciales</h3><p class="hint">Este cuatrimestre todavía está vacío. Podés traer los 21 alumnos, las notas provisorias, la asistencia y el concepto de la planilla MKT 2C 2026.</p><button class="btn" id="bImportar">Importar datos de la planilla MKT 2C 2026</button></div>'; }
+  var k = S.anio + "-" + S.cuatri, cid = cursoId(S.cat, k), m = FU.meta[cid] || {}, h = '<div class="card"><h3>Planilla de la cátedra</h3>';
+  if (c.fuente) h += '<p class="hint">Este cuatrimestre toma los datos de ' + (m.url ? '<a target="_blank" rel="noopener" href="' + esc(m.url) + '">' + esc(m.nombre || "la planilla") + "</a>" : "la planilla vinculada") + (FU.t[cid] ? " · leída " + hora(FU.t[cid]) : "") + ". La app solo lee los datos y hace todos los cálculos.</p>";
+  else h += '<p class="hint">Este cuatrimestre no está vinculado a ninguna planilla: todo se carga en la app.</p>';
+  if (veP()) h += '<label>Link de la planilla de Google Sheets<input id="fuUrl" placeholder="https://docs.google.com/spreadsheets/d/…" value="' + esc(c.fuente ? "https://docs.google.com/spreadsheets/d/" + c.fuente + "/edit" : "") + '"></label><div class="row"><button class="btn" data-fuvinc="1">' + (c.fuente ? "Cambiar planilla" : "Vincular planilla") + "</button>" + (c.fuente ? '<button class="btn ghost" data-fuleer="1">Leer ahora</button><button class="btn ghost" data-fudesv="1">Desvincular</button>' : "") + '</div><p class="hint">La cuenta que instaló la herramienta tiene que poder ver la planilla (compartida al menos como Lector). Se usan las solapas Fichas, Presentes, el seguimiento de notas y Ponderacion TPs.</p>';
+  return h + "</div>"; }
 
 // ───────── Avisos por mail ─────────
 var AVSUB = { asis: "Tu asistencia en la cátedra", tps: "TPs pendientes de evaluación", riesgo: "Queremos acompañarte en la cursada", cumple: "¡Feliz cumpleaños! 🎂" };
@@ -1815,13 +1928,19 @@ document.addEventListener("submit", async function (e) {
     catch (x) { toast(x.message); } return; }
 }, true);
 document.addEventListener("click", async function (e) {
-  var t = e.target.closest && e.target.closest("[data-resetpw],[data-toggleadmin],[data-quitaracc],[data-forgot],[data-avisotest],[data-avisoenv],[data-avisoenvok],#bImportar,[data-logout],[data-sync]"); if (!t) return;
+  var t = e.target.closest && e.target.closest("[data-resetpw],[data-toggleadmin],[data-quitaracc],[data-forgot],[data-avisotest],[data-avisoenv],[data-avisoenvok],[data-fuvinc],[data-fuleer],[data-fudesv],[data-logout],[data-sync],#bInstalar"); if (!t) return;
   var d = t.dataset;
   if (d.logout) { corta(e); logc("Cerró sesión"); await syncPush(); TK = null; try { sessionStorage.removeItem("cc_tk"); } catch (x) {} S.user = null; S.keep = false; UND = []; S.modal = null; render(); return; }
   if (d.sync) { corta(e); syncAhora(); return; }
   if (d.forgot) { corta(e); var em0 = document.getElementById("lgMail").value.trim(); if (!em0) { toast("Escribí primero tu mail"); return; } S.lgMail = em0;
     try { var r0 = await api("olvide", { email: em0 }); S.forgotMsg = r0.msg; } catch (x) { S.forgotMsg = x.message; } render(); return; }
-  if (t.id === "bImportar") { corta(e); if (!veP()) return; t.disabled = true; t.textContent = "Importando…"; try { await importar2C2026(); } catch (x) { toast(x.message); render(); return; } toast("Datos importados: se están guardando en el Sheets"); render(); return; }
+  if (t.id === "bInstalar") { corta(e); instalarApp(); return; }
+  if (d.fuvinc || d.fuleer || d.fudesv) { corta(e); if (!veP()) return; var cc = C(), kk = S.anio + "-" + S.cuatri, ci = cursoId(S.cat, kk);
+    if (d.fudesv) { cc.fuente = ""; cc._fuOk = false; logc("Desvinculó la planilla de la cátedra"); toast("Planilla desvinculada: los datos quedan en la app"); render(); return; }
+    if (d.fuvinc) { var v = (document.getElementById("fuUrl").value || "").trim(), mm = v.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || v.match(/^([a-zA-Z0-9_-]{20,})$/);
+      if (!mm) { toast("Pegá el link completo de la planilla de Google Sheets"); return; }
+      cc.fuente = mm[1]; cc._fuOk = false; cc._nuevo = true; FU.h[ci] = null; delete FU.P[ci]; logc("Vinculó la planilla de la cátedra"); render(); await syncPush(); }
+    toast("Leyendo la planilla…"); await cargarFuente(kk, true); toast(FU.err ? "No se pudo leer la planilla" : "Planilla leída"); render(); return; }
   if (!veP()) return;
   var accion = d.resetpw ? ["usuarioReset", d.resetpw] : d.toggleadmin ? ["usuarioAdmin", d.toggleadmin] : d.quitaracc ? ["usuarioQuitar", d.quitaracc] : null;
   if (accion) { corta(e); try { var r = await api(accion[0], { cat: S.cat, id: accion[1] }); S.users = r.usuarios; S.admins = r.admins; logc(r.msg); toast(r.msg); render(); } catch (x) { toast(x.message); } return; }
@@ -1833,6 +1952,25 @@ document.addEventListener("click", async function (e) {
     try { var rm = await api("mail", { cat: S.cat, para: lm }); logc("Envió el aviso \"" + AV[tp][0] + "\" a " + rm.enviados + " alumnos"); toast("Aviso enviado a " + rm.enviados + " alumnos"); } catch (x) { toast(x.message); } render(); return; }
 }, true);
 document.addEventListener("change", function (e) { if (e.target.id === "selCat") { corta(e); cambiarCat(e.target.value); } }, true);
+
+// ───────── App instalable (PC, Android, iPhone) ─────────
+var PWA = { ev: null };
+function esStandalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+function esIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function botonInstalar() { var b = document.getElementById("bInstalar"); if (esStandalone() || (!PWA.ev && !esIOS())) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("button"); b.id = "bInstalar"; b.className = "btn"; b.type = "button"; b.textContent = "📲 Instalar app";
+    b.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:70;box-shadow:0 6px 18px rgba(20,30,60,.25)"; document.body.appendChild(b); } }
+async function instalarApp() {
+  if (PWA.ev) { PWA.ev.prompt(); try { var r = await PWA.ev.userChoice; if (r.outcome === "accepted") toast("¡Listo! La app quedó instalada"); } catch (e) {} PWA.ev = null; botonInstalar(); return; }
+  if (esIOS()) { S.modal = "instalarios"; render(); return; }
+  toast("Abrí el menú del navegador y elegí \"Instalar app\""); }
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); PWA.ev = e; botonInstalar(); });
+window.addEventListener("appinstalled", function () { PWA.ev = null; botonInstalar(); });
+if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+setTimeout(botonInstalar, 1500);
+
+var _modalHtmlBase = modalHtml;
+modalHtml = function (c) { if (S.modal === "instalarios") return modalSimple("Instalar en iPhone o iPad", '<ol><li>Abrí esta página en <b>Safari</b>.</li><li>Tocá <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elegí <b>Agregar a inicio</b> y tocá <b>Agregar</b>.</li></ol><p class="hint">Queda el ícono de la cátedra en la pantalla de inicio y se abre como una app.</p>', 460); return _modalHtmlBase(c); };
 
 iniciarReal();
 </script>
