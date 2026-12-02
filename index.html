@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1B3A6B"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cátedra"><title>Cátedra Conectada</title></head><body>
+<!doctype html><html data-look="marca"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1B3A6B"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cátedra"><title>Cátedra Conectada</title></head><body>
 <title>Cátedra Conectada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -320,6 +320,64 @@ th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var
 .altalista{margin-top:10px}
 .altalista summary{cursor:pointer;font-weight:600}
 .altalista textarea{width:100%;margin:8px 0;font:inherit;min-height:110px}
+/* ═══ Variantes de color (se eligen con 🎨 Diseño) ═══ */
+:root{--k1:#0A84FF;--k2:#BF5AF2;--k3:#30D158;--k4:#FF9F0A;--k5:#FF375F;--k6:#40C8E0;--grad:linear-gradient(120deg,#1B3A6B 0%,#3D3F9E 50%,#C41E6B 100%)}
+.kpis .kpi:nth-child(1){--k:var(--k1)}.kpis .kpi:nth-child(2){--k:var(--k2)}.kpis .kpi:nth-child(3){--k:var(--k3)}
+.kpis .kpi:nth-child(4){--k:var(--k4)}.kpis .kpi:nth-child(5){--k:var(--k5)}.kpis .kpi:nth-child(6){--k:var(--k6)}
+.kpis .kpi:nth-child(1)::after{content:"👥"}.kpis .kpi:nth-child(2)::after{content:"🎓"}.kpis .kpi:nth-child(3)::after{content:"✅"}
+.kpis .kpi:nth-child(4)::after{content:"📅"}.kpis .kpi:nth-child(5)::after{content:"⏳"}.kpis .kpi:nth-child(6)::after{content:"📝"}
+.kpis .kpi::after{display:none}
+/* — color por equipo (avatares y filtros), en las tres variantes — */
+:root[data-look] .av:not(img){background:color-mix(in srgb,var(--eq,#8E8E93) 18%,var(--surface));color:color-mix(in srgb,var(--eq,#8E8E93) 85%,#000)}
+:root[data-look] img.av{box-shadow:0 0 0 2px var(--eq,transparent)}
+:root[data-look] .chip[style*="--eq"]{background:color-mix(in srgb,var(--eq) 14%,var(--surface));color:color-mix(in srgb,var(--eq) 80%,#000)}
+:root[data-look] .chip[style*="--eq"].on{background:var(--eq);color:#fff}
+:root[data-look] .cqeq[style*="--eq"] .cqhead h3{color:color-mix(in srgb,var(--eq) 85%,#000)}
+:root[data-look] .cqeq[style*="--eq"] .cqcard{box-shadow:inset 4px 0 0 var(--eq)}
+:root[data-look] .evcard[style*="--eq"]{box-shadow:inset 0 4px 0 var(--eq)}
+:root[data-look] .evfab{background:var(--grad);box-shadow:0 10px 28px rgba(196,30,107,.35)}
+:root[data-look] .kpis .kpi{position:relative;overflow:hidden}
+:root[data-look] .kpis .kpi::after{display:grid;place-items:center;position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;font-size:17px;background:color-mix(in srgb,var(--k) 18%,var(--surface))}
+:root[data-look] .kpis .kpi b{color:var(--k)}
+/* 1 · Widgets iOS: cada indicador con su color de sistema */
+:root[data-look="ios"]{--bg:#F2F2F7}
+:root[data-look="ios"] .kpis .kpi{background:color-mix(in srgb,var(--k) 11%,var(--surface))}
+:root[data-look="ios"] .tab[aria-selected=true]{background:var(--pri);color:#fff}
+:root[data-look="ios"] .card h2,:root[data-look="ios"] .card h3{color:var(--ink)}
+:root[data-look="ios"] .cols .b{filter:saturate(1.2)}
+/* 2 · Cátedra: encabezado con el degradé azul-fucsia de la marca */
+:root[data-look="marca"] .top{background:var(--grad);border-bottom:0;color:#fff}
+:root[data-look="marca"] body::before{background:#1B3A6B}
+:root[data-look="marca"] .top .hint,:root[data-look="marca"] .brand small,:root[data-look="marca"] .brand h1,:root[data-look="marca"] #sync{color:#fff}
+:root[data-look="marca"] .brand .lgcat,:root[data-look="marca"] .brand .inst img{background:#fff;border-radius:10px;padding:4px 6px;box-sizing:content-box}
+:root[data-look="marca"] .brand .lgcat{height:38px}
+:root[data-look="marca"] .brand .inst{border-left-color:rgba(255,255,255,.35)}
+:root[data-look="marca"] .top .btn.ghost,:root[data-look="marca"] .top .usr,:root[data-look="marca"] #usr .btn{background:rgba(255,255,255,.16);color:#fff}
+:root[data-look="marca"] .top .btn:not(.ghost){background:#fff;color:#1B3A6B}
+:root[data-look="marca"] .top select{color:#1D1D1F;background:#fff}
+:root[data-look="marca"] #usr .chip{background:rgba(255,255,255,.18);color:#fff}
+:root[data-look="marca"] .tabs{background:rgba(255,255,255,.16)}
+:root[data-look="marca"] .tab{color:#fff}
+:root[data-look="marca"] .tab:hover{background:rgba(255,255,255,.14)}
+:root[data-look="marca"] .tab[aria-selected=true]{background:#fff;color:#1B3A6B}
+:root[data-look="marca"] .kpis .kpi{box-shadow:var(--sh),inset 0 4px 0 var(--k)}
+:root[data-look="marca"] .card h2{color:#1B3A6B}
+/* 3 · Alegre: fondo pastel con tarjetas de vidrio y degradés suaves */
+:root[data-look="alegre"] body{background:radial-gradient(1100px 650px at 0% 0%,#CFE0FF 0,transparent 62%),radial-gradient(900px 600px at 100% 0%,#FFD3E6 0,transparent 58%),radial-gradient(1100px 800px at 40% 100%,#D3F5E0 0,transparent 62%),radial-gradient(700px 500px at 100% 70%,#FFE9C7 0,transparent 60%),#F7F7FB;background-attachment:fixed}
+:root[data-look="alegre"] .card h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-look="alegre"] .top{background:rgba(255,255,255,.55)}
+:root[data-look="alegre"] .card,:root[data-look="alegre"] .demo{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 28px rgba(60,60,120,.08)}
+:root[data-look="alegre"] .kpis .kpi{background:linear-gradient(140deg,color-mix(in srgb,var(--k) 24%,#fff),color-mix(in srgb,var(--k) 7%,#fff))}
+:root[data-look="alegre"] .tab[aria-selected=true]{background:var(--grad);color:#fff}
+:root[data-look="alegre"] .btn:not(.ghost){background:var(--grad)}
+:root[data-look="alegre"] .hbar .fl,:root[data-look="alegre"] .cols .b{filter:saturate(1.25)}
+@media (prefers-color-scheme:dark){:root[data-look="alegre"]:not([data-theme="light"]) body{background:#000}:root[data-look="alegre"]:not([data-theme="light"]) .card{background:rgba(28,28,30,.8)}}
+/* selector de diseño (solo para probar) */
+.lookbox{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.lookpanel{background:var(--surface);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:12px;display:flex;flex-direction:column;gap:6px;min-width:230px}
+.lookpanel button{display:flex;align-items:center;gap:10px;border:0;background:var(--fill);border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);font-weight:500}
+.lookpanel button[aria-pressed=true]{background:var(--pri);color:#fff}
+.lookpanel .sw{width:34px;height:20px;border-radius:6px;flex:none}
 </style>
 
 <div class="top">
@@ -595,14 +653,17 @@ function pintarTabs() {
 function notaTag(n) { return n === null ? '<span class="hint">sin datos</span>' : '<span class="nota" style="background:' + colorNota(n) + '">' + (Number.isInteger(n) ? n : fx(n, 1)) + "</span>"; }
 function celdaNota(c, a, t) { var dn = ((c.notas || {})[a.id] || {})[t.id]; if (dn === "R") return '<span class="pill" style="background:#E65100">Recupera</span>'; if (dn === "A") return '<span class="pill" style="background:#B71C1C">Ausente</span>'; var e = evalTP(c, a, t); return e ? notaTag(e.nota) : "-"; }
 function filtros(c) {
-  var chips = c.equipos.map(function (e) { return '<button class="chip' + (S.equiposSel.indexOf(e) >= 0 ? " on" : "") + '" data-eq="' + esc(e) + '">' + esc(e) + "</button>"; }).join("");
+  var chips = c.equipos.map(function (e) { return '<button class="chip' + (S.equiposSel.indexOf(e) >= 0 ? " on" : "") + '" style="--eq:' + colorEq(e) + '" data-eq="' + esc(e) + '">' + esc(e) + "</button>"; }).join("");
   return '<div class="row"><input type="text" id="fBusca" placeholder="Buscar alumno, equipo o tutor… (↓ para ver la lista)" autocomplete="off" role="combobox" aria-autocomplete="both" value="' + esc(S.filtro) + '" style="flex:1;min-width:200px" aria-label="Buscar">' + chips +
     '<span class="hint">Ctrl + clic para elegir varios equipos</span></div>';
 }
+var PAL_EQ = ["#0A84FF", "#FF375F", "#30D158", "#FF9F0A", "#BF5AF2", "#40C8E0", "#FFD60A", "#AC8E68"];
+function colorEq(e) { if (!e) return "#8E8E93"; var l = []; try { (C().equipos || []).forEach(function (x) { if (l.indexOf(x) < 0) l.push(x); }); } catch (x) {} l.sort(function (a, b) { return a.localeCompare(b, "es"); });
+  var i = l.indexOf(e); if (i < 0) { i = 0; for (var k = 0; k < e.length; k++) i = (i * 31 + e.charCodeAt(k)) >>> 0; } return PAL_EQ[i % PAL_EQ.length]; }
 function fotoAv(a, big) {
-  if (a.foto) return '<img class="av' + (big ? " big" : "") + '" src="' + a.foto + '" alt="">';
+  if (a.foto) return '<img class="av' + (big ? " big" : "") + '" style="--eq:' + colorEq(a.equipo) + '" src="' + a.foto + '" alt="">';
   var ini = String(a.nombre || "?").trim().split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join("");
-  return '<span class="av' + (big ? " big" : "") + '" data-i="' + esc(ini) + '" aria-hidden="true"></span>';
+  return '<span class="av' + (big ? " big" : "") + '" style="--eq:' + colorEq(a.equipo) + '" data-i="' + esc(ini) + '" aria-hidden="true"></span>';
 }
 function fotoReducir(src) {
   return new Promise(function (ok, no) {
@@ -1844,7 +1905,7 @@ function evPasoTp(c) {
   return h; }
 function evPasoEq(c) { var h = '<div class="evgrid">';
   evEquipos(c).forEach(function (e) { var l = evAlumnos(c, e), av = evAvance(c, EV.tp, l);
-    h += '<button type="button" class="evcard" data-eveq="' + esc(e) + '"><b>' + esc(e) + '</b><span class="hint">' + av.m + " de " + av.n + " evaluados</span>" + evBarra(av.m, av.n) + "</button>"; });
+    h += '<button type="button" class="evcard" style="--eq:' + colorEq(e) + '" data-eveq="' + esc(e) + '"><b>' + esc(e) + '</b><span class="hint">' + av.m + " de " + av.n + " evaluados</span>" + evBarra(av.m, av.n) + "</button>"; });
   var avt = evAvance(c, EV.tp); h += '<button type="button" class="evcard" data-eveq="__todos"><b>Todos los alumnos</b><span class="hint">' + avt.m + " de " + avt.n + " evaluados</span>" + evBarra(avt.m, avt.n) + "</button>";
   return h + "</div>"; }
 function evPasoAl(c) { var l = evAlumnos(c, EV.eq), pend = l.filter(function (a) { return !evMia(c, a.id, EV.tp); });
@@ -1924,10 +1985,10 @@ function cuadroHtml(c) {
   function tira(a) { function cel(t) { var e = evalTP(c, a, t), p = evPla(c, a.id, t.id), col = e ? colorNota(e.nota) : p === "R" ? "#FF9F0A" : "var(--fill)";
       return '<i style="background:' + col + '" title="' + esc(t.nombre) + ": " + (e ? fx(e.nota, 1) : p === "R" ? "Recupera" : "pendiente") + '"></i>'; }
     return '<span class="tira">' + tps1.map(cel).join("") + (tps2.length ? '<b class="sep"></b>' + tps2.map(cel).join("") : "") + "</span>"; }
-  var chips = '<div class="row cqchips"><button type="button" class="chip' + (!sel ? " on" : "") + '" data-cqeq="">Todos</button>' + eqs.map(function (e) { return '<button type="button" class="chip' + (sel === e ? " on" : "") + '" data-cqeq="' + esc(e) + '">' + esc(e) + "</button>"; }).join("") + "</div>";
+  var chips = '<div class="row cqchips"><button type="button" class="chip' + (!sel ? " on" : "") + '" data-cqeq="">Todos</button>' + eqs.map(function (e) { return '<button type="button" class="chip' + (sel === e ? " on" : "") + '" style="--eq:' + colorEq(e) + '" data-cqeq="' + esc(e) + '">' + esc(e) + "</button>"; }).join("") + "</div>";
   var cuerpo = (sel ? [sel] : eqs).map(function (e) { var l = evAlumnos(c, e), rs = l.map(function (a) { return calc(c, a); }), fin = rs.map(function (r) { return r.final; }).filter(function (v) { return v !== null && v !== undefined; });
     var prom = fin.length ? fin.reduce(function (s, v) { return s + v; }, 0) / fin.length : null;
-    return '<section class="cqeq"><div class="cqhead"><h3>' + esc(e) + '</h3><span class="hint">' + l.length + " alumno" + (l.length !== 1 ? "s" : "") + "</span>" + (prom !== null ? '<span class="cqprom">Promedio <b>' + fx(prom, 1) + "</b></span>" : "") + '</div><div class="cqgrid">' +
+    return '<section class="cqeq" style="--eq:' + colorEq(e) + '"><div class="cqhead"><h3>' + esc(e) + '</h3><span class="hint">' + l.length + " alumno" + (l.length !== 1 ? "s" : "") + "</span>" + (prom !== null ? '<span class="cqprom">Promedio <b>' + fx(prom, 1) + "</b></span>" : "") + '</div><div class="cqgrid">' +
       l.map(function (a, i) { var r = rs[i], par = r.avance < umb, as = typeof asistenciaPct === "function" ? asistenciaPct(c, a) : null;
         return '<button type="button" class="cqcard" data-evdet="' + a.id + '"><span class="cqtop">' + fotoAv(a) + '<span class="evtx"><b>' + esc(a.nombre) + '</b><span class="hint">Avance ' + Math.round(r.avance) + "%" + (as !== null && as !== undefined ? " · Asistencia " + Math.round(as) + "%" : "") + "</span></span>" +
           '<span class="cqnota">' + (r.final !== null && r.final !== undefined ? notaTag(r.final) : '<span class="hint">—</span>') + (par ? '<span class="pill par">P</span>' : "") + "</span></span>" + tira(a) + "</button>"; }).join("") + "</div></section>"; }).join("");
@@ -1972,7 +2033,20 @@ function evFab() { var b = document.getElementById("evFab"), mostrar = !!S.user 
   b.hidden = false; }
 
 var _mhEv = modalHtml; modalHtml = function (c) { if (S.modal === "evr") return evrHtml(c); if (S.modal === "cuadro") return cuadroHtml(c); if (S.modal === "cuadroal") return cuadroAlHtml(c); if (S.modal === "alta") return altaHtml(c); return _mhEv(c); };
-var _rEv = render; render = function () { _rEv.apply(this, arguments); try { evFab(); } catch (e) {} };
+var _rEv = render; render = function () { _rEv.apply(this, arguments); try { evFab(); lookBox(); } catch (e) {} };
+// ── Variantes de color: prueba en la simulación ──
+var SIM_LOOKS = false, LOOKS = [["", "Sobrio (actual)", "#F5F5F7"], ["ios", "Widgets iOS", "linear-gradient(90deg,#0A84FF,#30D158,#FF9F0A,#FF375F)"], ["marca", "Cátedra", "linear-gradient(120deg,#1B3A6B,#3D3F9E,#C41E6B)"], ["alegre", "Alegre", "linear-gradient(120deg,#DCE7FF,#FFE1EF,#E2F7EA)"]];
+function lookActual() { return "marca"; } // diseño elegido: Cátedra (degradé azul-fucsia)
+function aplicarLook(v) { if (v) document.documentElement.setAttribute("data-look", v); else document.documentElement.removeAttribute("data-look"); }
+aplicarLook(lookActual());
+function lookBox() { var bx = document.getElementById("lookBox"); if (!SIM_LOOKS) { if (bx) bx.remove(); return; }
+  if (!bx) { bx = document.createElement("div"); bx.id = "lookBox"; bx.className = "lookbox"; document.body.appendChild(bx); }
+  var act = document.documentElement.getAttribute("data-look") || "";
+  bx.innerHTML = (S.lookOpen ? '<div class="lookpanel" role="group" aria-label="Variantes de color">' + LOOKS.map(function (l) { return '<button type="button" data-look="' + l[0] + '" aria-pressed="' + (act === l[0]) + '"><span class="sw" style="background:' + l[2] + '"></span>' + l[1] + "</button>"; }).join("") + "</div>" : "") +
+    '<button type="button" class="btn ghost" data-lookabrir="1" style="box-shadow:0 6px 18px rgba(0,0,0,.12)">🎨 Diseño</button>'; }
+document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-look],[data-lookabrir]"); if (!t || t.tagName === "HTML") return;
+  if (t.dataset.lookabrir) S.lookOpen = !S.lookOpen; else { aplicarLook(t.dataset.look); S.lookOpen = false; toast("Diseño: " + LOOKS.filter(function (l) { return l[0] === t.dataset.look; })[0][1]); }
+  lookBox(); });
 // ───────── Traductor app ⇄ solapas del Google Sheets ─────────
 // Cada solapa tiene una columna oculta "_id" (clave única de la fila) y una columna "curso" (ej. "mkt 2026-2C").
 // Todo se guarda como texto para que Sheets no cambie fechas ni números.
