@@ -1126,6 +1126,10 @@ function ok100(v) { return Math.abs(v - 100) < 0.01; }
 function suma(v, txt) { return '<span class="sum" style="color:' + (ok100(v) ? "var(--good)" : "var(--bad)") + '">' + txt + ": " + pctTxt(v) + "%" + (ok100(v) ? "" : " (debería dar 100%)") + "</span>"; }
 function tpTotales(c) { var sp = { 1: 0, 2: 0 }, n = { 1: 0, 2: 0 }; c.tps.forEach(function (t) { var q = t.parte === 2 ? 2 : 1; sp[q] += t.peso; n[q]++; });
   return { sp: sp, n: n, tw: sp[1] + sp[2] }; }
+function normalizarPesos(c) { var tw = c.tps.reduce(function (s, t) { return s + (Number(t.peso) || 0); }, 0); if (!tw) return;
+  c.tps.forEach(function (t) { t.peso = Math.round((Number(t.peso) || 0) * 100 / tw * 100) / 100; });
+  var d = Math.round((100 - c.tps.reduce(function (s, t) { return s + t.peso; }, 0)) * 100) / 100; if (d) { var big = c.tps.slice().sort(function (a, b) { return b.peso - a.peso; })[0]; big.peso = Math.round((big.peso + d) * 100) / 100; } }
+document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-tpnorm]"); if (!t || !veP()) return; e.preventDefault(); normalizarPesos(C()); logc("Reajustó la ponderación de los TPs a 100%"); toast("Ponderación reajustada: el total da 100% y cada parte suma 100% entre sus TPs"); render(); });
 function tpEditor(c) {
   var T = tpTotales(c), sp = T.sp;
   function zona(q, tit) { var lst = c.tps.filter(function (t) { return (t.parte === 2 ? 2 : 1) === q; });
@@ -1134,7 +1138,8 @@ function tpEditor(c) {
       lst.map(function (t) { return tpCard(t, sp[q]); }).join("") + "</div>"; }
   if (!veP()) return '<p class="hint">Solo lectura: la ponderación de los TPs la modifican Gabriel, Nestor y Hernan.</p><div class="row">' + suma(T.tw, "Total global") + '</div><div class="zones">' + zona(1, "1ra parte") + zona(2, "2da parte") + '</div><p class="hint">Se marca la nota como Parcial hasta que el avance llegue a <b>' + pctTxt(c.umbralParcial === undefined ? 100 : c.umbralParcial) + '%</b>.</p>';
   return '<p class="hint">Arrastrá cada TP a la 1ra o a la 2da parte (en el celular usá el botón "Pasar a…"). Escribí el % global como quieras: 2 queda 2%, y 2,5 o 2.5 queda 2,5%. Todos los TPs suman 100% y dentro de cada parte los porcentajes se reajustan solos.</p>' +
-    '<div class="row">' + suma(T.tw, "Total global") + "</div>" + '<div class="zones">' + zona(1, "1ra parte") + zona(2, "2da parte") + "</div>" +
+    (c.fuente ? '<p class="hint">📗 Este cuatrimestre toma la ponderación de la planilla de la cátedra (solapa Ponderacion TPs, con el Concepto repartido): para cambiarla, editala ahí y la app se actualiza sola.</p>' : "") +
+    '<div class="row">' + suma(T.tw, "Total global") + (ok100(T.tw) || !c.tps.length ? "" : '<button class="btn small" data-tpnorm="1">Reajustar a 100%</button>') + "</div>" + '<div class="zones">' + zona(1, "1ra parte") + zona(2, "2da parte") + "</div>" +
     '<form id="fTp" class="form"><label>Nuevo TP<input type="text" id="tpNom" placeholder="Nombre del TP"></label><label>Parte<select id="tpPar"><option value="1">1ra parte</option><option value="2">2da parte</option></select></label><label>% global<input type="text" inputmode="decimal" id="tpPes" value="5"></label><button class="btn" type="submit">Agregar TP</button></form>' +
     '<div class="row"><label class="pct" for="umbPar">Marcar la nota como Parcial hasta que el avance llegue a</label><span class="pct"><input type="text" inputmode="decimal" id="umbPar" data-umb="1" value="' + pctTxt(c.umbralParcial === undefined ? 100 : c.umbralParcial) + '"> %</span></div>';
 }
@@ -1908,14 +1913,41 @@ function interpretarFuente(F) {
   return P;
 }
 // Aplica los datos de la planilla sobre el curso: la planilla manda donde tiene datos; lo que se cargó solo en la app se conserva
+function diceAg(a, b) { a = nT(a).replace(/ /g, ""); b = nT(b).replace(/ /g, ""); if (a === b) return 1; if (a.length < 2 || b.length < 2) return 0;
+  var m = {}, i, n = 0; for (i = 0; i < a.length - 1; i++) { var g = a.substr(i, 2); m[g] = (m[g] || 0) + 1; }
+  for (i = 0; i < b.length - 1; i++) { var h = b.substr(i, 2); if (m[h]) { m[h]--; n++; } } return 2 * n / (a.length + b.length - 2); }
+function palabrasAg(a, b) { var A = nT(a).split(" ").filter(Boolean), B = nT(b).split(" ").filter(Boolean); if (A.length > B.length) { var t = A; A = B; B = t; } if (A.length < 2) return 0;
+  var usados = {}, ok = 0; A.forEach(function (w) { for (var i = 0; i < B.length; i++) { if (usados[i]) continue; var v = B[i];
+    if (w === v || (Math.min(w.length, v.length) >= 4 && (w.indexOf(v) === 0 || v.indexOf(w) === 0))) { usados[i] = 1; ok++; return; } } });
+  return ok / A.length; }
+// Una copia anterior (importada o cargada a mano) del mismo alumno o TP se une con la de la planilla: sus evaluaciones pasan al nuevo y la copia se borra
+function unirDuplicados(c, P) {
+  var mapA = {}, mapT = {};
+  (c.alumnos || []).forEach(function (a) { if (a.origen === "planilla") return; var d = dniK(a.dni); var s = d && P.alumnos.filter(function (x) { return x.dni === d; })[0]; if (s && s.id !== a.id) mapA[a.id] = s.id; });
+  (c.tps || []).forEach(function (t) { if (t.origen === "planilla") return; var best = null, bs = 0;
+    P.tps.forEach(function (x) { var sc = Math.max(parecido(t.nombre, x.nombre), diceAg(t.nombre, x.nombre), palabrasAg(t.nombre, x.nombre)); if (sc > bs) { bs = sc; best = x; } });
+    if (best && bs >= 0.8 && best.id !== t.id) mapT[t.id] = best.id; });
+  if (!Object.keys(mapA).length && !Object.keys(mapT).length) return;
+  function mover(M) { if (!M) return; Object.keys(mapA).forEach(function (o) { var n = mapA[o]; if (M[o]) { M[n] = Object.assign({}, M[o], M[n] || {}); delete M[o]; } });
+    Object.keys(M).forEach(function (a) { var x = M[a]; if (!x || typeof x !== "object") return; Object.keys(mapT).forEach(function (o) { var n = mapT[o]; if (x[o] !== undefined) { if (x[n] === undefined) x[n] = x[o]; else if (typeof x[n] === "object") x[n] = Object.assign({}, x[o], x[n]); delete x[o]; } }); }); }
+  mover(c.evals); mover(c.evalsT); mover(c.evalsP);
+  ["conc", "decision"].forEach(function (k) { var M = c[k]; if (!M) return; Object.keys(mapA).forEach(function (o) { if (M[o] !== undefined) { if (M[mapA[o]] === undefined) M[mapA[o]] = M[o]; delete M[o]; } }); });
+  Object.keys(c.asist || {}).forEach(function (f) { var d = c.asist[f]; Object.keys(mapA).forEach(function (o) { if (d[o] !== undefined) { if (d[mapA[o]] === undefined) d[mapA[o]] = d[o]; delete d[o]; } }); });
+  var tpExtra = {}; (c.tps || []).forEach(function (t) { if (mapT[t.id]) tpExtra[mapT[t.id]] = { entrega: t.entrega, expo: t.expo }; });
+  c.alumnos = (c.alumnos || []).filter(function (a) { return !mapA[a.id]; });
+  c.tps = (c.tps || []).filter(function (t) { return !mapT[t.id]; });
+  c._fechasPrevias = tpExtra;
+}
 function aplicarFuente(c, P) {
+  unirDuplicados(c, P);
   var ex = {}; (c.alumnos || []).forEach(function (a) { ex[a.id] = a; });
   var nuevos = P.alumnos.map(function (s) { var a = Object.assign({}, ex[s.id] || {}); Object.keys(s).forEach(function (k) { if (s[k] !== "" && s[k] != null) a[k] = s[k]; }); if (a.equipo === undefined) a.equipo = ""; return a; });
   var ids = {}; nuevos.forEach(function (a) { ids[a.id] = 1; });
   (c.alumnos || []).forEach(function (a) { if (!ids[a.id] && a.origen !== "planilla") nuevos.push(a); });
   c.alumnos = nuevos;
   var et = {}; (c.tps || []).forEach(function (t) { et[t.id] = t; });
-  var tps = P.tps.map(function (s) { return Object.assign({}, et[s.id] || {}, s); }), tid = {}; tps.forEach(function (t) { tid[t.id] = 1; });
+  var fp = c._fechasPrevias || {}; delete c._fechasPrevias;
+  var tps = P.tps.map(function (s) { var t = Object.assign({}, et[s.id] || {}, s), f = fp[s.id]; if (f) { if (f.entrega && !t.entrega) t.entrega = f.entrega; if (f.expo && !t.expo) t.expo = f.expo; } return t; }), tid = {}; tps.forEach(function (t) { tid[t.id] = 1; });
   (c.tps || []).forEach(function (t) { if (!tid[t.id] && t.origen !== "planilla") tps.push(t); });
   c.tps = tps;
   c.notas = P.notas; c.concDir = P.concDir;
