@@ -378,18 +378,69 @@ th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var
 .lookpanel button{display:flex;align-items:center;gap:10px;border:0;background:var(--fill);border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);font-weight:500}
 .lookpanel button[aria-pressed=true]{background:var(--pri);color:#fff}
 .lookpanel .sw{width:34px;height:20px;border-radius:6px;flex:none}
+/* ── Navegación v28: encabezado compacto, secciones y barra inferior ── */
+.ctx{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer;max-width:72vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx .ctxv{font-size:12px;opacity:.7}
+.ava{position:relative;width:38px;height:38px;border-radius:50%;border:0;background:linear-gradient(140deg,#1B3A6B,#C41E6B);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ava.big{width:34px;height:34px;font-size:13px;vertical-align:middle;margin-right:4px}
+.ava .dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#FF9500;color:#fff;font-size:11px;line-height:18px;padding:0 4px;box-shadow:0 0 0 2px #fff}
+:root[data-look="marca"] .ctx{background:rgba(255,255,255,.95);color:#1B3A6B}
+:root[data-look="marca"] .ava{background:#fff;color:#C41E6B}
+.tab{display:inline-flex;align-items:center;gap:6px}
+.tab .ic{font-size:15px;line-height:1}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.subtabs[hidden]{display:none}
+.stab{border:0;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px;background:rgba(118,118,128,.12);color:var(--ink);cursor:pointer}
+.stab[aria-selected=true]{background:#1B3A6B;color:#fff}
+:root[data-look="marca"] .stab{background:rgba(255,255,255,.18);color:#fff}
+:root[data-look="marca"] .stab[aria-selected=true]{background:#fff;color:#C41E6B}
+.ctxm h4{margin:14px 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.ctxm h4:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;border:0;border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;background:var(--fill,rgba(118,118,128,.12));color:var(--ink);cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:linear-gradient(120deg,#1B3A6B,#C41E6B);color:#fff}
+.umenu{display:flex;flex-direction:column;gap:8px}
+.umenu button{display:flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:500;background:var(--fill,rgba(118,118,128,.12));color:var(--ink);text-align:left;cursor:pointer;min-height:48px}
+.umenu button b{margin-left:auto;background:#FF9500;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}
+.pla{font-size:13px;cursor:help}
+.at.lk{opacity:.75;cursor:not-allowed}
+@media (max-width:700px){
+  .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;filter:none!important}
+  .bar{flex-wrap:nowrap}
+  .brand .tit{display:none}
+  #bInstalar{display:none!important}
+  .curso{flex-wrap:nowrap;gap:6px;margin-left:auto}
+  #sync{display:none!important}
+  #bUndo{padding:6px 10px}
+  .ctx{padding:8px 12px;font-size:14px;max-width:46vw}
+  .tabs{position:fixed!important;left:0;right:0;bottom:0;z-index:40;margin:0!important;border-radius:0!important;width:auto!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(5,1fr);gap:0!important;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px))!important;background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(0,0,0,.15);overflow:visible!important}
+  .tab{flex-direction:column;gap:2px!important;padding:4px 0!important;font-size:11px!important;font-weight:600!important;background:none!important;box-shadow:none!important;color:#8E8E93!important;border-radius:10px!important}
+  .tab .ic{font-size:22px;filter:grayscale(1);opacity:.6;transition:transform .15s}
+  .tab[aria-selected=true]{color:#C41E6B!important}
+  .tab[aria-selected=true] .ic{filter:none;opacity:1;transform:scale(1.1)}
+  .subtabs{margin:10px 0 4px;overflow-x:auto;flex-wrap:nowrap}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .evfab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs{}}
 </style>
 
 <div class="top">
   <div class="bar">
     <div class="brand"><img id="logoCat" class="lgcat" alt="" hidden><div class="tit"><small id="brandSub">FCE-UNLZ</small><h1>Gestión de Cátedra</h1></div><div class="inst" id="instLogos" hidden></div></div>
     <div class="curso">
-      <label class="hint" for="selCat">Cátedra</label><select id="selCat" hidden></select>
-      <label class="hint" for="selAnio">Año</label><select id="selAnio"></select>
-      <label class="hint" for="selCuatri">Cuatrimestre</label><select id="selCuatri"><option value="1C">1C</option><option value="2C">2C</option></select><button class="btn small" id="bNuevoCurso" hidden>+ Nuevo cuatrimestre</button><span id="usr"></span><button class="btn ghost small" id="bUndo" hidden title="Deshacer el último cambio">↩ Deshacer</button><span id="sync" class="hint" hidden></span>
+      <button type="button" class="ctx" id="bCtx" data-modal="ctx" hidden aria-haspopup="dialog"><span id="ctxTxt"></span><span class="ctxv" aria-hidden="true">▾</span></button>
+      <button class="btn ghost small" id="bUndo" hidden title="Deshacer el último cambio">↩ Deshacer</button><span id="sync" class="hint" hidden></span><span id="usr"></span>
+      <div id="ctxSel" hidden>
+        <label class="hint" for="selCat">Cátedra</label><select id="selCat" hidden></select>
+        <label class="hint" for="selAnio">Año</label><select id="selAnio"></select>
+        <label class="hint" for="selCuatri">Cuatrimestre</label><select id="selCuatri"><option value="1C">1C</option><option value="2C">2C</option></select><button class="btn small" id="bNuevoCurso" hidden>+ Nuevo cuatrimestre</button>
+      </div>
     </div>
   </div>
-  <div class="tabs" role="tablist" id="tabs"></div>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Secciones"></nav>
+  <div class="subtabs" role="tablist" id="subtabs" hidden></div>
 </div>
 <main id="view"></main>
 <div id="modal"></div>
@@ -525,7 +576,8 @@ function cargarReales(c) {
 }
 function cargarNotas(c) {
   // Notas provisorias reales (planilla MKT 2C 2026, solapa MKT SEGUIM NOTAS). Escala 1 a 10. R = recupera (no cuenta todavía), A = ausente (cuenta como 2).
-  c.tps = NOTAS_DATA.tps.map(function (t, i) { return { id: "t" + (i + 1), nombre: t[0], peso: t[2], parte: t[1] }; });
+  c.tps = NOTAS_DATA.tps.map(function (t, i) { return { id: "t" + (i + 1), nombre: t[0], peso: t[2], parte: t[1], origen: "planilla" }; });
+  c.alumnos.forEach(function (a) { a.origen = "planilla"; });
   c.notas = {}; c.concDir = {}; c.evals = {}; c.evalsT = {}; c.evalsP = {}; c.conc = {}; c.decision = {};
   c.alumnos.forEach(function (a) { var k = String(a.dni).replace(/\D/g, ""), arr = NOTAS_DATA.n[k], e = NOTAS_DATA.eq[k]; if (e) { a.equipo = e[0]; a.tutor = e[1]; } if (NOTAS_DATA.cd[k]) c.concDir[a.id] = NOTAS_DATA.cd[k];
     c.notas[a.id] = {}; if (arr) arr.forEach(function (x, i) { if (x !== null) c.notas[a.id][c.tps[i].id] = x; }); });
@@ -539,6 +591,8 @@ function cargarNotas(c) {
     ASIST_DATA.f.forEach(function (f, i) { c.asist[f][a.id] = !!(r && r.p.charAt(i) === "1"); }); });
   c.provisorio = true;
 }
+function marcarPla() { try { var c = S.catData && S.catData.mkt && S.catData.mkt["2026-2C"]; if (!c || !NOTAS_DATA.tps.length) return; var nm = NOTAS_DATA.tps.map(function (t) { return t[0]; });
+  c.tps.forEach(function (t) { if (nm.indexOf(t.nombre) >= 0) t.origen = "planilla"; }); c.alumnos.forEach(function (a) { if (NOTAS_DATA.n[String(a.dni).replace(/\D/g, "")]) a.origen = "planilla"; }); } catch (e) {} }
 var REALES = [], NOTAS_DATA = { tps: [], n: {}, eq: {}, cd: {} }, ASIST_DATA = { f: [], info: {}, r: [] };
 var TPS_MKT = [["Caminando hacia la Dirección de Negocios", 1, 0.56], ["Ficha individual", 1, 0.56], ["Metodología", 1, 1.11], ["La recta final", 1, 1.11], ["Mística Lomas", 1, 1.11], ["Presentación individual", 1, 1.11], ["TP STP", 1, 2.78], ["TP Lanzamiento Brand Team", 1, 1.67], ["TP Marcas, CVP y NP", 1, 2.78], ["TP Inside My Family", 1, 2.78], ["Lomas Management Journey", 1, 1.11], ["TP Remex", 1, 4.44], ["TP Investigación de mercado", 1, 8.31], ["Cocreación Lomas 2023", 1, 3.89], ["Lomax 1 · Marketing en acción 1", 1, 5.56], ["Lomax 1 · Entrevistas directivas MKT", 1, 5.56], ["Lomax 1 · MKT Day Lomas", 1, 5.56], ["Taller Branding y Packaging", 2, 2.22], ["Taller Comunicación Integrada de MKT", 2, 2.22], ["TP Lanzamiento de producto", 2, 11.1], ["Workshop Lanzamiento de productos", 2, 4.44], ["Lo que leen los marketers (Ateneo)", 2, 2.22], ["Taller IA", 2, 1.67], ["TP RECAME", 2, 3.89], ["Lomax 2 · Marketing en acción 2", 2, 5.56], ["Lomax 2 · Entrevistas directivas MKT", 2, 5.56], ["TP Estrategia comercial", 2, 5.56], ["TP LOCEX", 2, 3.89], ["TP Activación de marca", 2, 1.67]];
 function catsDemo() { var m26 = demoCurso(42, 0, 0, "mkt"); cargarReales(m26); cargarNotas(m26); return { mkt: { "2026-2C": m26, "2026-1C": demoCurso(7, 12, 0.15, "mkt"), "2025-2C": demoCurso(11, 6, -0.1, "mkt") }, sem: { "2026-2C": demoCurso(21, 6, 0, "sem"), "2026-1C": demoCurso(22, 0, 0.1, "sem") } }; }
@@ -645,11 +699,51 @@ function filas(c) {
 }
 
 // ───────── Piezas de interfaz ─────────
-var TABS = [["dash", "Dashboard"], ["alumnos", "Alumnos"], ["asist", "Asistencia"], ["agenda", "Agenda"], ["eval", "Evaluar TPs"], ["conc", "Concepto"], ["analisis", "Análisis"], ["registro", "Registro"], ["config", "Configuración"]];
+var TABS = [["dash", "Inicio"], ["alumnos", "Alumnos"], ["asist", "Asistencia"], ["agenda", "Agenda"], ["eval", "TPs"], ["conc", "Concepto"], ["analisis", "Análisis"], ["registro", "Registro"], ["config", "Configuración"]];
+// 5 secciones: cada una agrupa una o más vistas (en el celular, barra inferior tipo iPhone)
+var SECC = [["inicio", "Inicio", "🏠", ["dash"]], ["evaluar", "Evaluar", "⭐", ["eval", "conc"]], ["asist", "Asistencia", "✅", ["asist"]], ["alumnos", "Alumnos", "👥", ["alumnos"]], ["mas", "Más", "☰", ["agenda", "analisis", "registro", "config"]]];
+function tabOk(t) { return (t !== "registro" && t !== "config") || veP(); }
+function seccDe(t) { for (var i = 0; i < SECC.length; i++) if (SECC[i][3].indexOf(t) >= 0) return SECC[i]; return SECC[0]; }
 function pintarTabs() {
-  document.getElementById("tabs").innerHTML = TABS.filter(function (t) { return t[0] !== "registro" || veP(); }).map(function (t) {
-    return '<button class="tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + "</button>"; }).join("");
+  var sc = seccDe(S.tab); S.ultTab = S.ultTab || {}; S.ultTab[sc[0]] = S.tab;
+  document.getElementById("tabs").innerHTML = SECC.map(function (x) {
+    return '<button class="tab" role="tab" data-secc="' + x[0] + '" aria-selected="' + (sc[0] === x[0]) + '"><span class="ic" aria-hidden="true">' + x[2] + '</span><span class="lb">' + x[1] + "</span></button>"; }).join("");
+  var subs = sc[3].filter(tabOk), st = document.getElementById("subtabs");
+  st.hidden = subs.length < 2;
+  st.innerHTML = subs.length < 2 ? "" : subs.map(function (k) { var n = TABS.filter(function (t) { return t[0] === k; })[0][1];
+    return '<button class="stab" role="tab" data-tab="' + k + '" aria-selected="' + (S.tab === k) + '">' + n + "</button>"; }).join("");
 }
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-secc]"); if (!b) return;
+  var x = SECC.filter(function (z) { return z[0] === b.dataset.secc; })[0], u = (S.ultTab || {})[x[0]];
+  S.tab = (u && x[3].indexOf(u) >= 0 && tabOk(u)) ? u : x[3].filter(tabOk)[0]; S.modal = null; render(); try { window.scrollTo(0, 0); } catch (er) {} });
+// Datos que vienen de la planilla de la cátedra: se editan en el Sheets, no en la app
+function dePla(x) { return !!(x && x.origen === "planilla"); }
+function fechaPla(f) { var c = C(); return c.tps.some(dePla) && typeof ASIST_DATA !== "undefined" && ASIST_DATA.f.indexOf(f) >= 0; }
+var PLA = '<span class="pla" title="Viene de la planilla de la cátedra: se cambia en el Sheets">📗</span>';
+function avisoPla() { toast("📗 Este dato viene de la planilla de la cátedra. Cambialo en el Sheets y se actualiza solo."); }
+var CATC = { mkt: "Marketing", sem: "Seminario" };
+function iniciales(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase(); }
+function misCats() { var u = S.users.filter(function (x) { return x.id === S.user; })[0]; return u ? (u.cats || ["mkt"]) : []; }
+function modalCtx(c) {
+  var cats = misCats(), anios = [].slice.call(document.getElementById("selAnio").options).map(function (o) { return o.value; });
+  var seg = function (lista, attr, act) { return '<div class="seg">' + lista.map(function (v) { return '<button type="button" ' + attr + '="' + v[0] + '" aria-pressed="' + (v[0] === act) + '">' + v[1] + "</button>"; }).join("") + "</div>"; };
+  var b = (cats.length > 1 ? "<h4>Cátedra</h4>" + seg(cats.map(function (k) { return [k, CATC[k] || CATN[k]]; }), "data-ctxcat", S.cat) : "") +
+    "<h4>Año</h4>" + seg(anios.map(function (a) { return [a, a]; }), "data-ctxanio", S.anio) +
+    "<h4>Cuatrimestre</h4>" + seg([["1C", "1er cuatrimestre"], ["2C", "2do cuatrimestre"]], "data-ctxcua", S.cuatri) +
+    '<div class="row" style="margin-top:18px">' + (veP() ? '<button type="button" class="btn ghost" data-modal="curso">＋ Nuevo cuatrimestre</button>' : "") + '<span style="flex:1"></span><button type="button" class="btn" data-mclose="1">Listo</button></div>';
+  return modalSimple("¿Qué querés ver?", '<div class="ctxm">' + b + "</div>", 460);
+}
+function puedeInstalar() { return false; }
+function modalUsuario(c) {
+  var du = c.docentes.filter(function (d) { return d.id === S.user; })[0]; if (!du) return ""; var n = cumpleProx(c, 7).length;
+  var rol = du.id === "d3" ? "Admin general" : veP() ? "Administrador" : "Docente";
+  return modalSimple('<span class="ava big">' + esc(iniciales(du.nombre)) + "</span> " + esc(du.nombre), '<p class="hint" style="margin-top:-6px">' + rol + " · " + esc(CATN[S.cat]) + '</p><div class="umenu">' +
+    '<button type="button" data-modal="cuenta">👤 Mi cuenta y contraseña</button>' + (puedeInstalar() ? '<button type="button" data-instalar="1">📲 Instalar la app en este dispositivo</button>' : "") + (n ? '<button type="button" data-modal="cumple">🎂 Cumpleaños próximos <b>' + n + "</b></button>" : "") +
+    '<button type="button" data-logout="1">🚪 Salir</button></div>', 420);
+}
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-ctxcat],[data-ctxanio],[data-ctxcua]"); if (!b) return;
+  var put = function (id, v, cerrar) { var el = document.getElementById(id); if (!el || el.value === v) { if (cerrar) { S.modal = null; render(); } return; } if (cerrar) S.modal = null; el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })); };
+  if (b.dataset.ctxcat) put("selCat", b.dataset.ctxcat, true); else if (b.dataset.ctxanio) put("selAnio", b.dataset.ctxanio); else put("selCuatri", b.dataset.ctxcua); });
 function notaTag(n) { return n === null ? '<span class="hint">sin datos</span>' : '<span class="nota" style="background:' + colorNota(n) + '">' + (Number.isInteger(n) ? n : fx(n, 1)) + "</span>"; }
 function celdaNota(c, a, t) { var dn = ((c.notas || {})[a.id] || {})[t.id]; if (dn === "R") return '<span class="pill" style="background:#E65100">Recupera</span>'; if (dn === "A") return '<span class="pill" style="background:#B71C1C">Ausente</span>'; var e = evalTP(c, a, t); return e ? notaTag(e.nota) : "-"; }
 function filtros(c) {
@@ -1166,8 +1260,8 @@ function fichaHtml(a) {
 }
 function vAlumnos(c) {
   var fl = filas(c).map(function (a) { var ab = S.fichaId === a.id;
-    var nm = a.apellido ? [a.nombres || "", a.apellido] : partesNombre(a.nombre), r = "<tr><td>" + fotoAv(a) + esc(nm[1]) + "</td><td>" + esc(nm[0]) + "</td><td>" + esc(a.dni || "") + "</td><td>" + (veP() ? '<input type="text" list="dlEq" data-aeq="' + a.id + '" value="' + esc(a.equipo || "") + '" style="min-width:140px" autocomplete="off" aria-label="Equipo de ' + esc(a.nombre) + '">' : esc(a.equipo || "")) + "</td><td>" + (veP() ? '<input type="text" list="dlTu" data-atu="' + a.id + '" value="' + esc(a.tutor || "") + '" style="min-width:140px" autocomplete="off" aria-label="Tutor de ' + esc(a.nombre) + '">' : esc(a.tutor || "")) + "</td><td>" + esc(a.email || "") + "</td><td>" + esc(a.telefono || "") +
-      '</td><td><button class="btn ghost small" data-perfil="' + a.id + '">Perfil</button> <button class="btn ghost small" data-ficha="' + a.id + '">' + (ab ? "Ocultar ficha" : "Ver ficha") + '</button> <button class="btn ghost small" data-del="' + a.id + '">Quitar</button></td></tr>';
+    var nm = a.apellido ? [a.nombres || "", a.apellido] : partesNombre(a.nombre), r = "<tr><td>" + fotoAv(a) + esc(nm[1]) + "</td><td>" + esc(nm[0]) + "</td><td>" + esc(a.dni || "") + "</td><td>" + (veP() && !dePla(a) ? '<input type="text" list="dlEq" data-aeq="' + a.id + '" value="' + esc(a.equipo || "") + '" style="min-width:140px" autocomplete="off" aria-label="Equipo de ' + esc(a.nombre) + '">' : esc(a.equipo || "") + (dePla(a) && a.equipo ? " " + PLA : "")) + "</td><td>" + (veP() && !dePla(a) ? '<input type="text" list="dlTu" data-atu="' + a.id + '" value="' + esc(a.tutor || "") + '" style="min-width:140px" autocomplete="off" aria-label="Tutor de ' + esc(a.nombre) + '">' : esc(a.tutor || "") + (dePla(a) && a.tutor ? " " + PLA : "")) + "</td><td>" + esc(a.email || "") + "</td><td>" + esc(a.telefono || "") +
+      '</td><td><button class="btn ghost small" data-perfil="' + a.id + '">Perfil</button> <button class="btn ghost small" data-ficha="' + a.id + '">' + (ab ? "Ocultar ficha" : "Ver ficha") + '</button>' + (dePla(a) ? "" : ' <button class="btn ghost small" data-del="' + a.id + '">Quitar</button>') + '</td></tr>';
     if (ab) { var d = function (t, v) { return "<div><b>" + t + "</b>" + (v ? esc(v) : '<span class="hint">sin dato</span>') + "</div>"; };
       r += '<tr><td colspan="8"><div class="who" style="margin-bottom:10px">' + fotoAv(a, true) + '<div><label class="btn ghost small">Subir foto<input class="vh" type="file" accept="image/*" data-fotof="' + a.id + '"></label> ' + (a.foto ? '<button class="btn ghost small" data-fotodel="' + a.id + '">Quitar foto</button>' : "") + '<div class="hint">Se achica y se recorta a un cuadrado. Al importar una ficha Word o PDF con una sola persona, la foto se toma de la ficha.</div></div></div>' + fichaHtml(a) + "</td></tr>"; }
     return r; }).join("");
@@ -1206,14 +1300,14 @@ function vAsist(c) {
   var fechas = Object.keys(c.asist).sort();
   var FI = c.fechasInfo || {};
   var head = fechas.map(function (f) { var d = FI[f] || "";
-    return '<th class="num"><button class="chip" style="padding:3px 8px;font-size:12px;max-width:96px" data-fecha="' + f + '" title="' + esc(d ? d + " · tocá para editar" : "Tocá para editar o agregar detalle") + '"><b>' + f.slice(8) + "/" + f.slice(5, 7) + '</b><span class="hint" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0">' + (d ? esc(d) : "+ detalle") + "</span></button></th>"; }).join("");
+    return '<th class="num"><button class="chip" style="padding:3px 8px;font-size:12px;max-width:96px" data-fecha="' + f + '" title="' + esc(d ? d + " · tocá para editar" : "Tocá para editar o agregar detalle") + '"><b>' + f.slice(8) + "/" + f.slice(5, 7) + (fechaPla(f) ? " 📗" : "") + '</b><span class="hint" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0">' + (d ? esc(d) : "+ detalle") + "</span></button></th>"; }).join("");
   var body = filas(c).map(function (a) {
     var pct = asistenciaPct(c, a);
     return "<tr><td>" + fotoAv(a) + esc(a.nombre) + "</td>" + fechas.map(function (f) { var p = c.asist[f][a.id];
-      return '<td class="num"><button class="at ' + (p ? "p" : "a") + '" data-at="' + f + "|" + a.id + '" aria-label="' + (p ? "Presente" : "Ausente") + '">' + (p ? "P" : "A") + "</button></td>"; }).join("") +
+      return '<td class="num"><button class="at ' + (p ? "p" : "a") + (fechaPla(f) ? " lk" : "") + '" data-at="' + f + "|" + a.id + '" aria-label="' + (p ? "Presente" : "Ausente") + '">' + (p ? "P" : "A") + "</button></td>"; }).join("") +
       '<td class="num sum">' + (pct === null ? "-" : Math.round(pct) + "%") + "</td></tr>"; }).join("");
   return demoBanner() + '<div class="card"><div class="row"><h2 style="flex:1">Asistencia</h2><input type="date" id="nFecha" aria-label="Fecha de clase"><input type="text" id="nDet" placeholder="Detalle (ej. LOMAX 1, TP LP)" aria-label="Detalle de la clase" style="min-width:200px"><button class="btn" id="bClase">Agregar clase</button></div>' +
-    '<p class="hint">Tocá una celda para marcar presente (P) o ausente (A). Tocá una fecha para editarla o cargar su detalle (LOMAX, TP, etc.). El porcentaje cuenta solo clases con al menos un presente. El porcentaje de asistencia pesa 1/3 de la nota Conceptual (100% = 100 puntos).</p></div>' + filtros(c) +
+    '<p class="hint">' + (Object.keys(c.asist).some(fechaPla) ? "📗 Las clases marcadas vienen de la planilla de la cátedra (solapa Presentes): se cambian en el Sheets y se actualizan solas. " : "") + 'Tocá una celda para marcar presente (P) o ausente (A). Tocá una fecha para editarla o cargar su detalle (LOMAX, TP, etc.). El porcentaje cuenta solo clases con al menos un presente. El porcentaje de asistencia pesa 1/3 de la nota Conceptual (100% = 100 puntos).</p></div>' + filtros(c) +
     '<div class="card tbl t15"><table><thead><tr><th>Alumno</th>' + head + '<th class="num">%</th></tr></thead><tbody>' + (body || '<tr><td class="hint">Sin alumnos.</td></tr>') + "</tbody></table></div>";
 }
 function pesosPanel(c, tp) {
@@ -1252,7 +1346,8 @@ function vConc(c) {
 }
 function tpCard(t, sub) {
   var otra = t.parte === 2 ? "1ra" : "2da";
-  if (!veP()) return '<div class="tpc" style="cursor:default"><span></span><div class="nm">' + esc(t.nombre) + '<div class="sub">' + (sub ? pctTxt(t.peso / sub * 100) + "% dentro de su parte" : "") + fechasTp(t) + '</div></div><b class="sum">' + pctTxt(t.peso) + '%</b></div>';
+  if (!veP() || dePla(t)) return '<div class="tpc" style="cursor:default"><span>' + (dePla(t) ? PLA : "") + '</span><div class="nm">' + esc(t.nombre) + '<div class="sub">' + (sub ? pctTxt(t.peso / sub * 100) + "% dentro de su parte" : "") + fechasTp(t) + (dePla(t) && veP() ? " · ponderación de la planilla" : "") + '</div></div><b class="sum">' + pctTxt(t.peso) + '%</b></div>';
+  if (false) return '<div class="tpc" style="cursor:default"><span></span><div class="nm">' + esc(t.nombre) + '<div class="sub">' + (sub ? pctTxt(t.peso / sub * 100) + "% dentro de su parte" : "") + fechasTp(t) + '</div></div><b class="sum">' + pctTxt(t.peso) + '%</b></div>';
   return '<div class="tpc" draggable="true" data-drag="' + t.id + '"><span class="grip" aria-hidden="true">&#8801;</span><div class="nm">' + esc(t.nombre) +
     '<div class="sub">' + (sub ? pctTxt(t.peso / sub * 100) + "% dentro de su parte" : "") + fechasTp(t) + '</div></div><span></span>' +
     '<div class="ctl"><label class="pct">% global <input type="text" inputmode="decimal" data-tpw="' + t.id + '" value="' + pctTxt(t.peso) + '" aria-label="Porcentaje global"> %</label>' +
@@ -1551,6 +1646,8 @@ function modalTodos(c) {
   return modalSimple("Notas de todos los TPs", '<p class="hint">Cada celda es la nota del alumno en ese TP (promedio ponderado de los docentes que evaluaron). Tocá un título para ordenar. Se respeta el buscador y los equipos elegidos.</p><div class="tbl"><table><thead><tr><th>Alumno</th>' + th + '<th class="num">Final</th></tr></thead><tbody>' + (tr || '<tr><td class="hint">Sin alumnos.</td></tr>') + "</tbody></table></div><div class=\"resu\" style=\"margin-top:8px;flex-wrap:wrap\">" + ref + "</div>", 980);
 }
 function modalHtml(c) {
+  if (S.modal === "ctx") return modalCtx(c);
+  if (S.modal === "umenu") return modalUsuario(c);
   if (S.modal === "todos") return modalTodos(c);
   if (S.modal === "cumple") return modalCumple(c);
   if (S.modal === "avance") return modalSimple("Avance de la evaluación por docente", evalMatriz(c));
@@ -1590,7 +1687,9 @@ function render() {
   if (S.user && !c.docentes.some(function (d) { return d.id === S.user; })) { var __u = (S.users || []).filter(function (u) { return u.id === S.user; })[0]; if (__u) c.docentes.push({ id: __u.id, nombre: __u.nombre || __u.email, cargo: "Docente", grupo: "res" }); else S.user = null; }
   var du = S.user && c.docentes.filter(function (d) { return d.id === S.user; })[0];
   var ncu = du ? cumpleProx(c, 7).length : 0;
-  document.getElementById("usr").innerHTML = du ? (ncu ? '<button class="chip" data-modal="cumple" aria-label="Cumpleaños próximos">🎂 ' + ncu + "</button>" : "") + '<button class="chip" data-modal="cuenta">' + esc(du.nombre) + " · " + (du.id === "d3" ? "Admin general" : veP() ? "Admin" : "Docente") + '</button><button class="chip" data-logout="1">Salir</button>' : "";
+  document.getElementById("usr").innerHTML = du ? '<button type="button" class="ava" data-modal="umenu" aria-label="Menú de ' + esc(du.nombre) + (ncu ? " · " + ncu + " cumpleaños próximos" : "") + '" title="' + esc(du.nombre) + '">' + esc(iniciales(du.nombre)) + (ncu ? '<span class="dot">' + ncu + "</span>" : "") + "</button>" : "";
+  var bc = document.getElementById("bCtx"); if (bc) { bc.hidden = !du; document.getElementById("ctxTxt").textContent = (CATC[S.cat] || CATN[S.cat]) + " · " + S.cuatri + " " + S.anio; }
+  document.getElementById("subtabs").hidden = !du || document.getElementById("subtabs").hidden;
   document.getElementById("tabs").hidden = !du;
   document.getElementById("brandSub").textContent = (du ? CATN[S.cat] : "FCE-UNLZ") + (du ? " · FCE-UNLZ" : "");
   var lcat = document.getElementById("logoCat"), linst = document.getElementById("instLogos");
@@ -1599,7 +1698,8 @@ function render() {
   var uCat = S.users.filter(function (u) { return u.id === S.user; })[0], sc = document.getElementById("selCat"), mis = uCat ? (uCat.cats || ["mkt"]) : [];
   sc.hidden = !du || mis.length < 2; sc.innerHTML = mis.map(function (k) { return '<option value="' + k + '"' + (k === S.cat ? " selected" : "") + ">" + CATN[k] + "</option>"; }).join(""); document.querySelector('label[for="selCat"]').hidden = sc.hidden;
   document.getElementById("bUndo").hidden = !du || !UND.length || !!c.cerrado; document.getElementById("bNuevoCurso").hidden = !du || !veP(); document.getElementById("sync").hidden = !du; txtSync();
-  if (du && S.tab === "registro" && !veP()) S.tab = "dash";
+  if (du && !tabOk(S.tab)) S.tab = "dash";
+  if (du && (S.modal === "curso") && !veP()) S.modal = null;
   if (du) { S.docSel = du.id; pintarTabs(); }
   var f = du ? { dash: vDash, alumnos: vAlumnos, asist: vAsist, agenda: vAgenda, eval: vEval, conc: vConc, config: vConfig, analisis: vAnalisis, registro: vRegistro }[S.tab] : vLoginReal;
   var act = document.activeElement, id = act && act.id, pos = act && act.selectionStart;
@@ -1623,7 +1723,7 @@ document.addEventListener("click", function (e) {
   if (t.classList.contains("mback") && e.target !== t) return;
   var c = C();
   if (t.dataset.sort) { var k = t.dataset.sort; S.sortDet = (S.sortDet && S.sortDet.k === k) ? (S.sortDet.d > 0 ? { k: k, d: -1 } : null) : { k: k, d: 1 }; }
-  else if (t.dataset.fecha) { S.modal = "fecha"; S.fechaEd = t.dataset.fecha; S.confFecha = false; }
+  else if (t.dataset.fecha) { if (fechaPla(t.dataset.fecha)) { avisoPla(); return; } S.modal = "fecha"; S.fechaEd = t.dataset.fecha; S.confFecha = false; }
   else if (t.dataset.fdel) { S.confFecha = true; }
   else if (t.dataset.fdelno) { S.confFecha = false; }
   else if (t.dataset.fdelok) { delete c.asist[S.fechaEd]; if (c.fechasInfo) delete c.fechasInfo[S.fechaEd]; S.modal = null; S.confFecha = false; toast("Clase borrada"); }
@@ -1649,8 +1749,8 @@ document.addEventListener("click", function (e) {
   else if (t.dataset.eq) { var q = t.dataset.eq, i = S.equiposSel.indexOf(q);
     if (e.ctrlKey || e.metaKey) { if (i >= 0) S.equiposSel.splice(i, 1); else S.equiposSel.push(q); }
     else S.equiposSel = (i >= 0 && S.equiposSel.length === 1) ? [] : [q]; }
-  else if (t.dataset.del) { c.alumnos = c.alumnos.filter(function (a) { return a.id !== t.dataset.del; }); toast("Alumno quitado"); }
-  else if (t.dataset.at) { var p = t.dataset.at.split("|"); c.asist[p[0]][p[1]] = !c.asist[p[0]][p[1]]; }
+  else if (t.dataset.del) { if (!veP()) return; var adl = c.alumnos.filter(function (a) { return a.id === t.dataset.del; })[0]; if (dePla(adl)) { avisoPla(); return; } c.alumnos = c.alumnos.filter(function (a) { return a.id !== t.dataset.del; }); toast("Alumno quitado"); }
+  else if (t.dataset.at) { var p = t.dataset.at.split("|"); if (fechaPla(p[0])) { avisoPla(); return; } c.asist[p[0]][p[1]] = !c.asist[p[0]][p[1]]; }
   else if (t.dataset.topal) { S.topAl = t.dataset.topal; S.modal = "topicos"; }
   else if (t.dataset.tst) { var tq = t.dataset.tst.split("|"), tid = tq[0], tn = Number(tq[1]);
     c.evalsT = c.evalsT || {}; var to1 = (c.evalsT[S.topAl] = c.evalsT[S.topAl] || {}), to2 = (to1[S.tpSel] = to1[S.tpSel] || {}), to3 = (to2[S.docSel] = to2[S.docSel] || {});
@@ -1696,8 +1796,8 @@ document.addEventListener("click", function (e) {
   else if (t.dataset.aviso) { S.modal = "aviso"; S.avisoSel = t.dataset.aviso; }
   else if (t.dataset.avisotest) { toast("Prueba enviada a " + MAILC[S.cat] + " (simulado)"); }
   else if (t.dataset.exp) { if (veP()) exportar(t.dataset.exp); return; }
-  else if (t.dataset.mv) { if (!veP()) return; c.tps.forEach(function (x) { if (x.id === t.dataset.mv) x.parte = x.parte === 2 ? 1 : 2; }); }
-  else if (t.dataset.deltp) { if (!veP()) return; c.tps = c.tps.filter(function (x) { return x.id !== t.dataset.deltp; }); toast("TP quitado"); }
+  else if (t.dataset.mv) { if (!veP()) return; if (c.tps.some(function (x) { return x.id === t.dataset.mv && dePla(x); })) { avisoPla(); return; } c.tps.forEach(function (x) { if (x.id === t.dataset.mv) x.parte = x.parte === 2 ? 1 : 2; }); }
+  else if (t.dataset.deltp) { if (!veP()) return; if (c.tps.some(function (x) { return x.id === t.dataset.deltp && dePla(x); })) { avisoPla(); return; } c.tps = c.tps.filter(function (x) { return x.id !== t.dataset.deltp; }); toast("TP quitado"); }
   else if (t.id === "bClase") { var f = document.getElementById("nFecha").value; if (!f) { toast("Elegí una fecha"); return; }
     if (c.asist[f]) { toast("Ya hay una clase en esa fecha"); return; }
     c.asist[f] = {}; c.alumnos.forEach(function (a) { c.asist[f][a.id] = false; });
@@ -1783,9 +1883,9 @@ document.addEventListener("change", function (e) {
   else if (t.id === "impFile") { if (t.files.length) procesarArchivos(t.files); }
   else if (t.id === "eTp") { S.tpSel = t.value; render(); }
   else if (t.dataset.umb && veP()) { var c3 = c0(); c3.umbralParcial = parsePct(t.value, c3.umbralParcial === undefined ? 100 : c3.umbralParcial); render(); }
-  else if (t.dataset.tpw && veP()) { c0().tps.forEach(function (x) { if (x.id === t.dataset.tpw) x.peso = parsePct(t.value, x.peso); }); render(); }
-  else if (t.dataset.aeq && veP()) { var vq = t.value.trim(), cq = c0(); if (vq) { if (cq.equipos.indexOf(vq) < 0) cq.equipos.push(vq); cq.alumnos.forEach(function (a) { if (a.id === t.dataset.aeq) a.equipo = vq; }); } render(); }
-  else if (t.dataset.atu && veP()) { var vu = t.value.trim(), cu2 = c0(); if (vu) cu2.alumnos.forEach(function (a) { if (a.id === t.dataset.atu) a.tutor = vu; }); render(); }
+  else if (t.dataset.tpw && veP()) { c0().tps.forEach(function (x) { if (x.id === t.dataset.tpw && !dePla(x)) x.peso = parsePct(t.value, x.peso); }); render(); }
+  else if (t.dataset.aeq && veP() && !dePla(c0().alumnos.filter(function (a) { return a.id === t.dataset.aeq; })[0])) { var vq = t.value.trim(), cq = c0(); if (vq) { if (cq.equipos.indexOf(vq) < 0) cq.equipos.push(vq); cq.alumnos.forEach(function (a) { if (a.id === t.dataset.aeq) a.equipo = vq; }); } render(); }
+  else if (t.dataset.atu && veP() && !dePla(c0().alumnos.filter(function (a) { return a.id === t.dataset.atu; })[0])) { var vu = t.value.trim(), cu2 = c0(); if (vu) cu2.alumnos.forEach(function (a) { if (a.id === t.dataset.atu) a.tutor = vu; }); render(); }
   else if (t.id === "lgCat") { S.lgMail = (document.getElementById("lgMail") || {}).value || ""; S.catSel = t.value; S.loginErr = ""; render(); }
   else if (t.id === "agFile") { if (t.files.length) procesarAgenda(t.files[0]); }
   else if (t.dataset.agtipo) { AG.eventos.forEach(function (e) { if (String(e.idx) === t.dataset.agtipo) e.tipo = t.value; }); render(); }
@@ -1800,7 +1900,7 @@ document.addEventListener("dragover", function (e) { var z = e.target.closest &&
 document.addEventListener("dragleave", function (e) { var z = e.target.closest && e.target.closest("#impDrop"); if (z) z.classList.remove("over"); });
 document.addEventListener("drop", function (e) { var z = e.target.closest && e.target.closest("#impDrop"); if (!z) return; e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files.length) procesarArchivos(e.dataTransfer.files); });
 var dragId = null;
-document.addEventListener("dragstart", function (e) { var d = e.target.closest && e.target.closest("[data-drag]"); if (!d || !veP()) return; dragId = d.dataset.drag; d.classList.add("drag"); try { e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
+document.addEventListener("dragstart", function (e) { var d = e.target.closest && e.target.closest("[data-drag]"); if (!d || !veP()) return; if (C().tps.some(function (x) { return x.id === d.dataset.drag && dePla(x); })) { e.preventDefault(); return; } dragId = d.dataset.drag; d.classList.add("drag"); try { e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
 document.addEventListener("dragend", function () { dragId = null; render(); });
 document.addEventListener("dragover", function (e) { var z = e.target.closest && e.target.closest("[data-zone]"); if (!z || !dragId) return; e.preventDefault();
   document.querySelectorAll(".zone").forEach(function (x) { x.classList.toggle("over", x === z); }); });
@@ -2402,8 +2502,13 @@ async function cambiarCat(cat) {
 var _rCat = render; render = function () { _rCat.apply(this, arguments);
   var sc = document.getElementById("selCat");
   if (S.cambiando) { var v = document.getElementById("view"); if (v) v.innerHTML = '<div class="card" style="text-align:center;padding:48px 20px"><h2>Abriendo ' + esc(CATN[S.cambiando]) + '…</h2><p class="hint">Trayendo alumnos, notas y asistencia del Sheets de la cátedra.</p></div>';
-    if (sc) { sc.value = S.cambiando; sc.disabled = true; } var tb = document.getElementById("tabs"); if (tb) tb.style.visibility = "hidden"; }
+    if (sc) { sc.value = S.cambiando; sc.disabled = true; } var tb = document.getElementById("tabs"); if (tb) tb.style.visibility = "hidden";
+    var stb = document.getElementById("subtabs"); if (stb) stb.hidden = true; var ct = document.getElementById("ctxTxt"); if (ct) ct.textContent = "Abriendo " + (CATC[S.cambiando] || CATN[S.cambiando]) + "…"; }
   else { if (sc) sc.disabled = false; var tb2 = document.getElementById("tabs"); if (tb2) tb2.style.visibility = ""; } };
+puedeInstalar = function () { return !esStandalone() && (!!PWA.ev || esIOS()); };
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-instalar]"); if (!b) return; e.preventDefault(); e.stopPropagation(); S.modal = null; render(); instalarApp(); }, true);
+// Clases que vienen de la planilla (solapa Presentes): quedan bloqueadas en la app
+fechaPla = function (f) { var P = FU.P[cursoId(S.cat, S.anio + "-" + S.cuatri)]; return !!(P && P.asist && P.asist[f]); };
 function vLoginReal(c) {
   if (!apiLista()) return '<div class="card" style="max-width:520px;margin:24px auto"><h2>Falta un paso de instalación</h2><p class="hint">Esta página todavía no conoce la dirección del servidor (Apps Script). Ejecutá el instalador (instalar.bat) o pedile al administrador que lo haga.</p></div>';
   if (S.cargando) return '<div class="card" style="max-width:460px;margin:24px auto;text-align:center"><h2>Cargando…</h2><p class="hint">Trayendo los datos del Sheets de la cátedra.</p></div>';
